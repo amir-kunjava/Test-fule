@@ -8,26 +8,26 @@ const tabContents = document.getElementsByClassName("tab-contents");
 
 function opentab(tabname, clickedElement) {
 
-    for (const tabLink of tabLinks) {
-        tabLink.classList.remove("active-link");
-    }
+  for (const tabLink of tabLinks) {
+    tabLink.classList.remove("active-link");
+  }
 
-    for (const tabContent of tabContents) {
-        tabContent.classList.remove("active-tab");
-    }
+  for (const tabContent of tabContents) {
+    tabContent.classList.remove("active-tab");
+  }
 
-    const activeElement =
-        clickedElement || window.event?.currentTarget;
+  const activeElement =
+    clickedElement || window.event?.currentTarget;
 
-    if (activeElement) {
-        activeElement.classList.add("active-link");
-    }
+  if (activeElement) {
+    activeElement.classList.add("active-link");
+  }
 
-    const selectedTab = document.getElementById(tabname);
+  const selectedTab = document.getElementById(tabname);
 
-    if (selectedTab) {
-        selectedTab.classList.add("active-tab");
-    }
+  if (selectedTab) {
+    selectedTab.classList.add("active-tab");
+  }
 }
 
 
@@ -39,15 +39,15 @@ const navbar = document.getElementById("navbar");
 
 window.addEventListener("scroll", () => {
 
-    if (!navbar) return;
+  if (!navbar) return;
 
-    if (window.scrollY > 50) {
-        navbar.classList.add("scrolled");
-    } else {
-        navbar.classList.remove("scrolled");
-    }
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
 
-});
+}, { passive: true });
 
 
 /* =================================
@@ -59,40 +59,37 @@ const navLinks = document.getElementById("navLinks");
 
 if (menuBtn && navLinks) {
 
-    const menuIcon = menuBtn.querySelector("i");
+  const menuIcon = menuBtn.querySelector("i");
 
-    menuBtn.addEventListener("click", () => {
+  menuBtn.addEventListener("click", () => {
 
-        navLinks.classList.toggle("active");
+    const isOpen = navLinks.classList.toggle("active");
 
-        if (navLinks.classList.contains("active")) {
+    if (menuIcon) {
+      menuIcon.classList.toggle("fa-bars", !isOpen);
+      menuIcon.classList.toggle("fa-xmark", isOpen);
+    }
 
-            menuIcon.classList.remove("fa-bars");
-            menuIcon.classList.add("fa-xmark");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
 
-        } else {
+  });
 
-            menuIcon.classList.remove("fa-xmark");
-            menuIcon.classList.add("fa-bars");
+  navLinks.querySelectorAll("a").forEach(link => {
 
-        }
+    link.addEventListener("click", () => {
 
-    });
+      navLinks.classList.remove("active");
 
-    // Close menu after selecting a link
+      if (menuIcon) {
+        menuIcon.classList.remove("fa-xmark");
+        menuIcon.classList.add("fa-bars");
+      }
 
-    navLinks.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", () => {
-
-            navLinks.classList.remove("active");
-
-            menuIcon.classList.remove("fa-xmark");
-            menuIcon.classList.add("fa-bars");
-
-        });
+      menuBtn.setAttribute("aria-expanded", "false");
 
     });
+
+  });
 
 }
 
@@ -102,53 +99,30 @@ if (menuBtn && navLinks) {
 ================================= */
 
 function go(url) {
-    window.location.href = url;
+  window.location.href = url;
 }
 
 
 /* =================================
-   SIX IMAGE CURSOR ANIMATION
+   HEXAGON COLLAGE
+   CSS HANDLES ALL HOVER EFFECTS
+
+   No pointermove transform here.
 ================================= */
 
 const heroPieces = document.querySelectorAll(".hero-piece");
 
-const isMouseDevice = window.matchMedia(
-    "(hover: hover) and (pointer: fine)"
-).matches;
+heroPieces.forEach(piece => {
 
-if (isMouseDevice) {
+  piece.addEventListener("pointerenter", () => {
+    piece.classList.add("is-hovered");
+  });
 
-    heroPieces.forEach(piece => {
+  piece.addEventListener("pointerleave", () => {
+    piece.classList.remove("is-hovered");
+  });
 
-        piece.addEventListener("pointermove", (e) => {
-
-            const rect = piece.getBoundingClientRect();
-
-            const x = (e.clientX - rect.left) / rect.width;
-            const y = (e.clientY - rect.top) / rect.height;
-
-            const rotateY = (x - 0.5) * 12;
-            const rotateX = (0.5 - y) * 12;
-
-            piece.style.transform = `
-                translateY(-8px)
-                scale(1.045)
-                perspective(600px)
-                rotateX(${rotateX}deg)
-                rotateY(${rotateY}deg)
-            `;
-
-        });
-
-        piece.addEventListener("pointerleave", () => {
-
-            piece.style.transform = "";
-
-        });
-
-    });
-
-}
+});
 
 
 /* =================================
@@ -157,29 +131,42 @@ if (isMouseDevice) {
 
 document.addEventListener("contextmenu", (e) => {
 
-    if (e.target.tagName === "IMG") {
-        e.preventDefault();
-    }
+  if (e.target.tagName === "IMG") {
+    e.preventDefault();
+  }
 
 });
 
 
 document.addEventListener("dragstart", (e) => {
 
-    if (e.target.tagName === "IMG") {
-        e.preventDefault();
-    }
+  if (e.target.tagName === "IMG") {
+    e.preventDefault();
+  }
 
 });
 
 
 document.addEventListener("touchstart", (e) => {
 
-    if (
-        e.target.tagName === "IMG" &&
-        !e.target.closest(".logo")
-    ) {
-        e.preventDefault();
-    }
+  if (
+    e.target.tagName === "IMG" &&
+    !e.target.closest(".logo")
+  ) {
+    e.preventDefault();
+  }
 
 }, { passive: false });
+
+
+/* =================================
+   INITIALIZATION
+================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  if (navbar && window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  }
+
+});
