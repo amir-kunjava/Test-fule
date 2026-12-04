@@ -1,50 +1,43 @@
 
-/* HOVER EFFECT */
-
-.piece-1:hover,
-.piece-1.active {
-    transform: translateY(-15px) scale(1.08);
-    z-index: 10;
-}
-
-.piece-2:hover,
-.piece-2.active {
-    transform: translate(15px, -9px) scale(1.08);
-    z-index: 10;
-}
-
-.piece-3:hover,
-.piece-3.active {
-    transform: translate(15px, 9px) scale(1.08);
-    z-index: 10;
-}
-
-.piece-4:hover,
-.piece-4.active {
-    transform: translateY(15px) scale(1.08);
-    z-index: 10;
-}
-
-.piece-5:hover,
-.piece-5.active {
-    transform: translate(-15px, 9px) scale(1.08);
-    z-index: 10;
-}
-
-.piece-6:hover,
-.piece-6.active {
-    transform: translate(-15px, -9px) scale(1.08);
-    z-index: 10;
-}
-
-/* MOBILE */
-
 @media (max-width: 600px) {
     .hexagon {
         width: 88vw;
     }
+}
 
-    .piece {
-        transition: transform .4s ease;
-    }
+/* ACTIVE HOVER */
+.piece-1.active,
+.piece-1:hover {
+    transform: translateY(-15px) scale(1.08);
+    z-index: 10;
+}
+
+.piece-2.active,
+.piece-2:hover {
+    transform: translate(15px, -9px) scale(1.08);
+    z-index: 10;
+}
+
+.piece-3.active,
+.piece-3:hover {
+    transform: translate(15px, 9px) scale(1.08);
+    z-index: 10;
+}
+
+.piece-4.active,
+.piece-4:hover {
+    transform: translateY(15px) scale(1.08);
+    z-index: 10;
+}
+
+.piece-5.active,
+.piece-5:hover {
+    transform: translate(-15px, 9px) scale(1.08);
+    z-index: 10;
+}
+
+.piece-6.active,
+.piece-6:hover {
+    transform: translate(-15px, -9px) scale(1.08);
+    z-index: 10;
 }
