@@ -1,149 +1,32 @@
 
-/* =========================================
-   GLOBAL RESET
-========================================= */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    font-family: 'Inter', sans-serif;
-    background: #061612;
-    color: #ffffff;
-    overflow-x: hidden;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
-/* =========================================
-   NAVBAR
-========================================= */
-
-#navbar {
-    width: 100%;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-    padding: 20px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: 0.35s ease;
-}
-
-#navbar.scrolled {
-    padding-top: 13px;
-    padding-bottom: 13px;
-    background: rgba(6, 22, 18, 0.94);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
-}
-
-.logo img {
-    width: 130px;
-    height: auto;
-}
-
-#navLinks {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-    list-style: none;
-}
-
-#navLinks a {
-    font-size: 14px;
-    font-weight: 500;
-    color: #ffffff;
-    transition: 0.3s;
-}
-
-#navLinks a:hover {
-    color: #48F39D;
-}
-
-#menuBtn {
-    display: none;
-    background: transparent;
-    border: none;
-    color: #ffffff;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-/* =========================================
-   HERO SECTION
-========================================= */
-
-.header-text {
     min-height: 100vh;
-    width: 100%;
-    padding: 130px 7% 70px;
+    background: #061612;
     display: flex;
     align-items: center;
-    position: relative;
+    justify-content: center;
     overflow: hidden;
 }
 
-.hero-content {
+/* HEXAGON CONTAINER */
+
+.stage {
     width: 100%;
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 50px;
+    justify-content: center;
 }
 
-.hero-content h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(45px, 6vw, 85px);
-    line-height: 1.05;
-    font-weight: 600;
-    color: #ffffff;
-}
-
-.hero-content h1 span {
-    color: #48F39D;
-}
-
-.hero-content p {
-    margin-top: 22px;
-    font-size: 16px;
-    line-height: 1.8;
-    color: rgba(255, 255, 255, 0.7);
-}
-
-/* =========================================
-   HEXAGON COLLAGE
-   SIX EQUAL TRIANGLES
-========================================= */
-
-.hero-collage {
+.hexagon {
     position: relative;
-    flex-shrink: 0;
-
-    width: min(48vw, 620px);
-
-    /* Regular flat-top hexagon ratio */
+    width: min(75vw, 600px);
     aspect-ratio: 2 / 1.7320508;
 
     --gx: 4.5px;
@@ -151,56 +34,30 @@ img {
     --gc: 5.196px;
 }
 
-/* Common triangle settings */
+/* COMMON PIECE */
 
-.hero-piece {
+.piece {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
 
-    overflow: hidden;
-
-    background: transparent;
-
-    transform: translate(0, 0) scale(1);
-
     transition:
-        transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 0.45s cubic-bezier(.2,.8,.2,1),
         filter 0.35s ease;
 
     will-change: transform;
-
     cursor: pointer;
 }
 
-/* IMAGE PLACEHOLDER */
-
-.image-placeholder {
+.piece img {
+    display: block;
     width: 100%;
     height: 100%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: linear-gradient(
-        135deg,
-        #123d2d,
-        #006b3f
-    );
-
-    color: rgba(255, 255, 255, 0.65);
-
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2px;
+    object-fit: cover;
 }
 
-/* =========================================
-   TRIANGLE 1 - TOP
-========================================= */
+/* TOP */
 
 .piece-1 {
     clip-path: polygon(
@@ -210,9 +67,7 @@ img {
     );
 }
 
-/* =========================================
-   TRIANGLE 2 - TOP RIGHT
-========================================= */
+/* TOP RIGHT */
 
 .piece-2 {
     clip-path: polygon(
@@ -222,9 +77,7 @@ img {
     );
 }
 
-/* =========================================
-   TRIANGLE 3 - BOTTOM RIGHT
-========================================= */
+/* BOTTOM RIGHT */
 
 .piece-3 {
     clip-path: polygon(
@@ -234,9 +87,7 @@ img {
     );
 }
 
-/* =========================================
-   TRIANGLE 4 - BOTTOM
-========================================= */
+/* BOTTOM */
 
 .piece-4 {
     clip-path: polygon(
@@ -246,9 +97,7 @@ img {
     );
 }
 
-/* =========================================
-   TRIANGLE 5 - BOTTOM LEFT
-========================================= */
+/* BOTTOM LEFT */
 
 .piece-5 {
     clip-path: polygon(
@@ -258,9 +107,7 @@ img {
     );
 }
 
-/* =========================================
-   TRIANGLE 6 - TOP LEFT
-========================================= */
+/* TOP LEFT */
 
 .piece-6 {
     clip-path: polygon(
@@ -270,9 +117,7 @@ img {
     );
 }
 
-/* =========================================
-   HOVER ANIMATION
-========================================= */
+/* HOVER ANIMATION */
 
 .piece-1:hover {
     transform: translateY(-15px) scale(1.08);
@@ -304,302 +149,19 @@ img {
     z-index: 10;
 }
 
-/* =========================================
-   ABOUT SECTION
-========================================= */
+/* MOBILE */
 
-#about {
-    padding: 100px 7%;
-}
-
-.section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(35px, 5vw, 55px);
-    margin-bottom: 35px;
-}
-
-.about-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    align-items: center;
-}
-
-.about-content p {
-    color: rgba(255, 255, 255, 0.7);
-    line-height: 1.9;
-    font-size: 15px;
-}
-
-/* =========================================
-   TABS
-========================================= */
-
-.tab-titles {
-    display: flex;
-    gap: 30px;
-    margin: 30px 0;
-}
-
-.tab-links {
-    cursor: pointer;
-    position: relative;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.65);
-    transition: 0.3s;
-}
-
-.tab-links:hover,
-.tab-links.active-link {
-    color: #48F39D;
-}
-
-.tab-contents {
-    display: none;
-}
-
-.tab-contents.active-tab {
-    display: block;
-}
-
-/* =========================================
-   SERVICES SECTION
-========================================= */
-
-#services {
-    padding: 100px 7%;
-}
-
-.services-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.services-list > div {
-    padding: 35px 28px;
-    background: #10271f;
-    border-radius: 12px;
-    transition: 0.35s ease;
-}
-
-.services-list > div:hover {
-    transform: translateY(-8px);
-    background: #143c2b;
-}
-
-.services-list i {
-    font-size: 35px;
-    color: #48F39D;
-    margin-bottom: 22px;
-}
-
-.services-list h2 {
-    font-size: 21px;
-    margin-bottom: 15px;
-}
-
-.services-list p {
-    color: rgba(255, 255, 255, 0.65);
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-/* =========================================
-   TOOLS SECTION
-========================================= */
-
-#tools {
-    padding: 100px 7%;
-}
-
-.tools-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.tools-list > div {
-    padding: 30px;
-    border-radius: 12px;
-    background: #10271f;
-    transition: 0.3s ease;
-}
-
-.tools-list > div:hover {
-    transform: translateY(-7px);
-    background: #143c2b;
-}
-
-.tools-list h3 {
-    font-size: 20px;
-    margin-bottom: 12px;
-}
-
-.tools-list p {
-    color: rgba(255, 255, 255, 0.65);
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* =========================================
-   BUTTONS
-========================================= */
-
-.btn {
-    display: inline-block;
-    padding: 13px 28px;
-    border: 1px solid #48F39D;
-    border-radius: 5px;
-    color: #48F39D;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-.btn:hover {
-    background: #48F39D;
-    color: #061612;
-}
-
-/* =========================================
-   RESPONSIVE - TABLET
-========================================= */
-
-@media (max-width: 900px) {
-
-    .hero-content {
-        gap: 30px;
+@media (max-width: 600px) {
+    .hexagon {
+        width: 88vw;
     }
 
-    .hero-collage {
-        width: min(45vw, 450px);
-    }
-
-    .services-list,
-    .tools-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* =========================================
-   RESPONSIVE - MOBILE
-========================================= */
-
-@media (max-width: 700px) {
-
-    #navbar {
-        padding: 18px 6%;
-    }
-
-    #menuBtn {
-        display: block;
-        z-index: 1002;
-    }
-
-    #navLinks {
-        position: fixed;
-        top: 0;
-        right: -100%;
-
-        width: 75%;
-        max-width: 320px;
-        height: 100vh;
-
-        background: #0b2119;
-
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-
-        gap: 30px;
-        padding: 40px;
-
-        transition: right 0.35s ease;
-
-        z-index: 1001;
-    }
-
-    #navLinks.active {
-        right: 0;
-    }
-
-    #navLinks a {
-        font-size: 17px;
-    }
-
-    .header-text {
-        padding: 120px 6% 60px;
-        min-height: auto;
-    }
-
-    .hero-content {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 45px;
-    }
-
-    .hero-content h1 {
-        font-size: clamp(43px, 12vw, 65px);
-    }
-
-    .hero-collage {
-        width: min(88vw, 500px);
-        align-self: center;
-    }
-
-    #about,
-    #services,
-    #tools {
-        padding: 75px 6%;
-    }
-
-    .about-content {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .services-list,
-    .tools-list {
-        grid-template-columns: 1fr;
-    }
-
-    .tab-titles {
-        gap: 18px;
-        flex-wrap: wrap;
-    }
-}
-
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media (max-width: 380px) {
-
-    .hero-content h1 {
-        font-size: 40px;
-    }
-
-    .hero-collage {
-        width: 90vw;
-    }
-
-    .section-title {
-        font-size: 34px;
-    }
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+    .piece-1:hover,
+    .piece-2:hover,
+    .piece-3:hover,
+    .piece-4:hover,
+    .piece-5:hover,
+    .piece-6:hover {
+        transform: none;
     }
 }
