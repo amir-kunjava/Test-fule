@@ -27,7 +27,7 @@ body {
     width: min(80vw, 600px);
     aspect-ratio: 2 / 1.7320508;
 
---gx: 15px;
+--gx: 11px;
 --gy: 8.66px;
 --gc: 17.32px;
 }
