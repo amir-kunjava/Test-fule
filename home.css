@@ -1,151 +1,50 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* HOVER EFFECT */
 
-body {
-    min-height: 100vh;
-    background: #061612;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.stage {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.hexagon {
-    position: relative;
-    width: min(80vw, 600px);
-    aspect-ratio: 2 / 1.7320508;
-
---gx: 7.5px;
---gy: 4.33px;
---gc: 8.66px;
-}
-
-.piece {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    transition: transform .4s ease;
-    cursor: pointer;
-}
-
-.piece img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-}
-
-/* TOP */
-.piece-1 {
-    background: #e74c3c;
-    clip-path: polygon(
-        calc(25% + var(--gx)) var(--gy),
-        calc(75% - var(--gx)) var(--gy),
-        50% calc(50% - var(--gc))
-    );
-}
-
-/* TOP RIGHT */
-.piece-2 {
-    background: #f39c12;
-    clip-path: polygon(
-        75% var(--gc),
-        calc(100% - var(--gx)) calc(50% - var(--gy)),
-        calc(50% + var(--gx)) calc(50% - var(--gy))
-    );
-}
-
-/* BOTTOM RIGHT */
-.piece-3 {
-    background: #2ecc71;
-    clip-path: polygon(
-        calc(100% - var(--gx)) calc(50% + var(--gy)),
-        75% calc(100% - var(--gc)),
-        calc(50% + var(--gx)) calc(50% + var(--gy))
-    );
-}
-
-/* BOTTOM */
-.piece-4 {
-    background: #3498db;
-    clip-path: polygon(
-        calc(75% - var(--gx)) calc(100% - var(--gy)),
-        calc(25% + var(--gx)) calc(100% - var(--gy)),
-        50% calc(50% + var(--gc))
-    );
-}
-
-/* BOTTOM LEFT */
-.piece-5 {
-    background: #9b59b6;
-    clip-path: polygon(
-        25% calc(100% - var(--gc)),
-        var(--gx) calc(50% + var(--gy)),
-        calc(50% - var(--gx)) calc(50% + var(--gy))
-    );
-}
-
-/* TOP LEFT */
-.piece-6 {
-    background: #1abc9c;
-    clip-path: polygon(
-        var(--gx) calc(50% - var(--gy)),
-        25% var(--gc),
-        calc(50% - var(--gx)) calc(50% - var(--gy))
-    );
-}
-
-/* HOVER */
-.piece-1:hover {
+.piece-1:hover,
+.piece-1.active {
     transform: translateY(-15px) scale(1.08);
     z-index: 10;
 }
 
-.piece-2:hover {
-    transform: translate(15px,-9px) scale(1.08);
+.piece-2:hover,
+.piece-2.active {
+    transform: translate(15px, -9px) scale(1.08);
     z-index: 10;
 }
 
-.piece-3:hover {
-    transform: translate(15px,9px) scale(1.08);
+.piece-3:hover,
+.piece-3.active {
+    transform: translate(15px, 9px) scale(1.08);
     z-index: 10;
 }
 
-.piece-4:hover {
+.piece-4:hover,
+.piece-4.active {
     transform: translateY(15px) scale(1.08);
     z-index: 10;
 }
 
-.piece-5:hover {
-    transform: translate(-15px,9px) scale(1.08);
+.piece-5:hover,
+.piece-5.active {
+    transform: translate(-15px, 9px) scale(1.08);
     z-index: 10;
 }
 
-.piece-6:hover {
-    transform: translate(-15px,-9px) scale(1.08);
+.piece-6:hover,
+.piece-6.active {
+    transform: translate(-15px, -9px) scale(1.08);
     z-index: 10;
 }
+
+/* MOBILE */
 
 @media (max-width: 600px) {
     .hexagon {
         width: 88vw;
     }
 
-    .piece:hover {
-        transform: none;
+    .piece {
+        transition: transform .4s ease;
     }
 }
