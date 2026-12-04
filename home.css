@@ -27,9 +27,9 @@ body {
     width: min(80vw, 600px);
     aspect-ratio: 2 / 1.7320508;
 
---gx: 11.25px;
---gy: 6.495px;
---gc: 12.99px;
+--gx: 7.5px;
+--gy: 4.33px;
+--gc: 8.66px;
 }
 
 .piece {
