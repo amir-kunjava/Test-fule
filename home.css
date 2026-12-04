@@ -131,7 +131,7 @@ button {
 
 /* =================================
    HEXAGON COLLAGE
-   SIX EQUAL TRIANGLES
+   SIX EQUILATERAL TRIANGLES
 ================================= */
 
 .hero-collage {
@@ -147,15 +147,22 @@ button {
 
   isolation: isolate;
 
-  --gap: 5px;
+  /* Equal gap: 6px */
+  --gap-half: 3px;
+
+  /* Geometrical offsets */
+  --gx: 4.5px;
+  --gy: 2.598px;
+  --gc: 5.196px;
 }
 
 
-/* ALL TRIANGLES */
+/* =================================
+   COMMON TRIANGLE STYLE
+================================= */
 
 .hero-piece {
   position: absolute;
-
   inset: 0;
 
   overflow: hidden;
@@ -173,82 +180,82 @@ button {
 
 
 /* =================================
-   SIX TRIANGLES
+   SIX EXACT TRIANGLE PIECES
 ================================= */
 
 
-/* TOP */
+/* PIECE 1 - TOP */
 
 .piece-1 {
   clip-path: polygon(
-    27% 4%,
-    73% 4%,
-    50% 50%
+    calc(25% + var(--gx)) var(--gy),
+    calc(75% - var(--gx)) var(--gy),
+    50% calc(50% - var(--gc))
   );
 
   background: #673AB7;
 }
 
 
-/* TOP RIGHT */
+/* PIECE 2 - TOP RIGHT */
 
 .piece-2 {
   clip-path: polygon(
-    73% 4%,
-    96% 50%,
-    50% 50%
+    75% var(--gc),
+    calc(100% - var(--gx)) calc(50% - var(--gy)),
+    calc(50% + var(--gx)) calc(50% - var(--gy))
   );
 
   background: #009688;
 }
 
 
-/* BOTTOM RIGHT */
+/* PIECE 3 - BOTTOM RIGHT */
 
 .piece-3 {
   clip-path: polygon(
-    96% 50%,
-    73% 96%,
-    50% 50%
+    calc(100% - var(--gx)) calc(50% + var(--gy)),
+    calc(75% - var(--gx)) calc(100% - var(--gy)),
+    calc(50% + var(--gx)) calc(50% + var(--gy))
   );
 
   background: #E65100;
 }
 
 
-/* BOTTOM */
+/* PIECE 4 - BOTTOM */
 
 .piece-4 {
   clip-path: polygon(
-    73% 96%,
-    27% 96%,
-    50% 50%
+    calc(75% - var(--gx)) calc(100% - var(--gy)),
+    calc(25% + var(--gx)) calc(100% - var(--gy)),
+    50% calc(50% + var(--gc))
   );
 
   background: #1565C0;
 }
 
 
-/* BOTTOM LEFT */
+/* PIECE 5 - BOTTOM LEFT */
 
 .piece-5 {
   clip-path: polygon(
-    27% 96%,
-    4% 50%,
-    50% 50%
+    calc(25% - var(--gx)) calc(100% - var(--gy)),
+    var(--gx) calc(50% + var(--gy)),
+    calc(50% - var(--gx)) calc(50% + var(--gy))
   );
 
   background: #AD1457;
 }
 
 
-/* TOP LEFT */
+/* PIECE 6 - TOP LEFT */
 
 .piece-6 {
   clip-path: polygon(
-    4% 50%,
-    27% 4%,
-    50% 50%
+    var(--gx) calc(50% - var(--gy)),
+    25% var(--gc),
+    calc(50% - var(--gx)) calc(50% - var(--gy))
   );
 
   background: #455A64;
@@ -264,14 +271,11 @@ button {
   height: 100%;
 
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   font-size: clamp(10px, 1vw, 15px);
-
   font-weight: 700;
-
   letter-spacing: 1px;
 
   color: rgba(255,255,255,0.9);
@@ -280,7 +284,9 @@ button {
 }
 
 
-/* REAL IMAGES */
+/* =================================
+   REAL IMAGES
+================================= */
 
 .hero-piece img {
   width: 100%;
@@ -295,62 +301,62 @@ button {
 
 
 /* =================================
-   INDIVIDUAL HOVER EFFECT
-   MOVE OUTWARD
+   HOVER - MOVE OUTWARD
 ================================= */
 
+@media (hover: hover) and (pointer: fine) {
 
-/* TOP */
+  /* TOP */
 
-.piece-1:hover {
-  transform: translateY(-13px) scale(1.06);
-}
-
-
-/* TOP RIGHT */
-
-.piece-2:hover {
-  transform: translate(13px, -7px) scale(1.06);
-}
+  .piece-1:hover {
+    transform: translateY(-15px) scale(1.08);
+  }
 
 
-/* BOTTOM RIGHT */
+  /* TOP RIGHT */
 
-.piece-3:hover {
-  transform: translate(13px, 7px) scale(1.06);
-}
-
-
-/* BOTTOM */
-
-.piece-4:hover {
-  transform: translateY(13px) scale(1.06);
-}
+  .piece-2:hover {
+    transform: translate(15px, -9px) scale(1.08);
+  }
 
 
-/* BOTTOM LEFT */
+  /* BOTTOM RIGHT */
 
-.piece-5:hover {
-  transform: translate(-13px, 7px) scale(1.06);
-}
-
-
-/* TOP LEFT */
-
-.piece-6:hover {
-  transform: translate(-13px, -7px) scale(1.06);
-}
+  .piece-3:hover {
+    transform: translate(15px, 9px) scale(1.08);
+  }
 
 
-/* HOVER BRIGHTNESS */
+  /* BOTTOM */
 
-.hero-piece:hover {
-  filter: brightness(1.2);
-  z-index: 20;
-}
+  .piece-4:hover {
+    transform: translateY(15px) scale(1.08);
+  }
 
-.hero-piece:hover img {
-  transform: scale(1.12);
+
+  /* BOTTOM LEFT */
+
+  .piece-5:hover {
+    transform: translate(-15px, 9px) scale(1.08);
+  }
+
+
+  /* TOP LEFT */
+
+  .piece-6:hover {
+    transform: translate(-15px, -9px) scale(1.08);
+  }
+
+
+  .hero-piece:hover {
+    filter: brightness(1.25);
+    z-index: 20;
+  }
+
+  .hero-piece:hover img {
+    transform: scale(1.12);
+  }
+
 }
 
 
@@ -422,10 +428,13 @@ button {
 .services-list-1 > div {
   min-height: 170px;
   padding: 28px 15px;
+
   background: #111;
   border: 1px solid #252525;
   border-radius: 12px;
+
   text-align: center;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -474,12 +483,15 @@ button {
 
 .contact-card {
   min-height: 130px;
+
   background: #111;
   border: 1px solid #252525;
   border-radius: 12px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   cursor: pointer;
 
   transition:
@@ -495,6 +507,7 @@ button {
 .contact-icon {
   width: 75px;
   height: 75px;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -563,17 +576,21 @@ button {
 
   .nav-links {
     position: fixed;
+
     top: 0;
     right: -100%;
+
     width: 75%;
     max-width: 320px;
     height: 100vh;
+
     background: #101010;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     gap: 30px;
 
     transition: right 0.35s ease;
@@ -594,6 +611,7 @@ button {
 
   .header-text {
     min-height: auto;
+
     padding: 125px 6% 65px;
 
     display: flex;
@@ -620,7 +638,7 @@ button {
   }
 
 
-  /* CONTENT */
+  /* MOBILE CONTENT */
 
   .container,
   .container-2,
@@ -666,33 +684,6 @@ button {
 
   .contact-card {
     min-height: 115px;
-  }
-
-
-  /* MOBILE HOVER */
-
-  .piece-1:hover {
-    transform: translateY(-8px) scale(1.04);
-  }
-
-  .piece-2:hover {
-    transform: translate(8px, -5px) scale(1.04);
-  }
-
-  .piece-3:hover {
-    transform: translate(8px, 5px) scale(1.04);
-  }
-
-  .piece-4:hover {
-    transform: translateY(8px) scale(1.04);
-  }
-
-  .piece-5:hover {
-    transform: translate(-8px, 5px) scale(1.04);
-  }
-
-  .piece-6:hover {
-    transform: translate(-8px, -5px) scale(1.04);
   }
 
 }
