@@ -972,8 +972,6 @@ footer span {
     }
 }
 
-    
-
 @media(max-width: 380px) {
 
     .hero h1 {
@@ -981,7 +979,16 @@ footer span {
     }
 
     .hexagon-container {
-       @media (max-width: 768px) {
+        --size: 120px;
+    }
+
+    .work-image {
+        height: 240px;
+    }
+
+}
+
+    @media (max-width: 768px) {
 
     .hexagon-container {
         display: none !important;
@@ -991,14 +998,7 @@ footer span {
         min-height: 650px;
     }
 
-       } --size: 120px;
     }
-
-    .work-image {
-        height: 240px;
-    }
-
-}
 
 @media(prefers-reduced-motion: reduce) {
     *,
@@ -1676,4 +1676,4 @@ document.addEventListener("dragstart", (e) => {
 </script>
 
 </body>
-</html>
+    </html>
