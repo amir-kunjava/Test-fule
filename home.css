@@ -1,4 +1,3 @@
-
 /* =========================================
    GLOBAL RESET
 ========================================= */
@@ -134,7 +133,7 @@ img {
 
 /* =========================================
    HEXAGON COLLAGE
-   SIX EQUAL TRIANGLES
+   SIX TRIANGLES
 ========================================= */
 
 .hero-collage {
@@ -143,7 +142,6 @@ img {
 
     width: min(48vw, 620px);
 
-    /* Regular flat-top hexagon ratio */
     aspect-ratio: 2 / 1.7320508;
 
     --gx: 4.5px;
@@ -151,7 +149,9 @@ img {
     --gc: 5.196px;
 }
 
-/* Common triangle settings */
+/* =========================================
+   COMMON TRIANGLE SETTINGS
+========================================= */
 
 .hero-piece {
     position: absolute;
@@ -161,7 +161,6 @@ img {
     height: 100%;
 
     overflow: hidden;
-
     background: transparent;
 
     transform: translate(0, 0) scale(1);
@@ -171,31 +170,58 @@ img {
         filter 0.35s ease;
 
     will-change: transform;
-
     cursor: pointer;
 }
 
-/* IMAGE PLACEHOLDER */
+/* =========================================
+   IMAGE
+========================================= */
 
 .image-placeholder {
     width: 100%;
     height: 100%;
+    position: relative;
+    overflow: hidden;
+}
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.image-placeholder img {
+    width: 100%;
+    height: 100%;
 
-    background: linear-gradient(
-        135deg,
-        #123d2d,
-        #006b3f
-    );
+    max-width: none;
 
-    color: rgba(255, 255, 255, 0.65);
+    object-fit: cover;
+    object-position: center;
 
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2px;
+    display: block;
+}
+
+/* =========================================
+   IMAGE ROTATION ONLY
+========================================= */
+
+.piece-1 img {
+    transform: rotate(180deg);
+}
+
+.piece-2 img {
+    transform: rotate(120deg);
+}
+
+.piece-3 img {
+    transform: rotate(60deg);
+}
+
+.piece-4 img {
+    transform: rotate(0deg);
+}
+
+.piece-5 img {
+    transform: rotate(-60deg);
+}
+
+.piece-6 img {
+    transform: rotate(-120deg);
 }
 
 /* =========================================
@@ -516,7 +542,6 @@ img {
         padding: 40px;
 
         transition: right 0.35s ease;
-
         z-index: 1001;
     }
 
@@ -602,29 +627,4 @@ img {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
-}
-/* IMAGE ROTATION ONLY */
-
-.piece-1 .image-placeholder {
-    transform: rotate(180deg);
-}
-
-.piece-2 .image-placeholder {
-    transform: rotate(120deg);
-}
-
-.piece-3 .image-placeholder {
-    transform: rotate(60deg);
-}
-
-.piece-4 .image-placeholder {
-    transform: rotate(0deg);
-}
-
-.piece-5 .image-placeholder {
-    transform: rotate(-60deg);
-}
-
-.piece-6 .image-placeholder {
-    transform: rotate(-120deg);
 }
