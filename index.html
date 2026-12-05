@@ -972,6 +972,8 @@ footer span {
     }
 }
 
+    
+
 @media(max-width: 380px) {
 
     .hero h1 {
@@ -979,7 +981,17 @@ footer span {
     }
 
     .hexagon-container {
-        --size: 120px;
+       @media (max-width: 768px) {
+
+    .hexagon-container {
+        display: none !important;
+    }
+
+    .hero {
+        min-height: 650px;
+    }
+
+       } --size: 120px;
     }
 
     .work-image {
