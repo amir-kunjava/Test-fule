@@ -603,3 +603,28 @@ img {
         animation-duration: 0.01ms !important;
     }
 }
+/* IMAGE ROTATION ONLY */
+
+.piece-1 .image-placeholder {
+    transform: rotate(180deg);
+}
+
+.piece-2 .image-placeholder {
+    transform: rotate(120deg);
+}
+
+.piece-3 .image-placeholder {
+    transform: rotate(60deg);
+}
+
+.piece-4 .image-placeholder {
+    transform: rotate(0deg);
+}
+
+.piece-5 .image-placeholder {
+    transform: rotate(-60deg);
+}
+
+.piece-6 .image-placeholder {
+    transform: rotate(-120deg);
+}
