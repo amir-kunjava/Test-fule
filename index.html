@@ -40,11 +40,6 @@ html {
     scroll-padding-top: 100px;
 }
 
-/* മെനു ഓപ്പൺ ആകുമ്പോൾ സ്ക്രോളിംഗ് തടയാൻ */
-body.menu-open {
-    overflow: hidden;
-}
-
 body {
     background: var(--bg);
     color: var(--white);
@@ -90,12 +85,12 @@ body > *:not(#particle-bg):not(#menuOverlay) {
 ================================= */
 
 #navbar {
-    position: fixed !important; /* എപ്പോഴും ഫിക്സഡ് ആയിരിക്കാൻ */
+    position: fixed !important;
     top: 0 !important;
     left: 0 !important;
     width: 100% !important;
     padding: 22px 6%;
-    z-index: 100005 !important; /* എല്ലാ കണ്ടെന്റിനും മുകളിൽ നിർത്താൻ */
+    z-index: 100005 !important;
     background: transparent;
     border-bottom: 1px solid rgba(255, 255, 255, 0); 
     transition: background-color .4s ease, padding .4s ease, border-color .4s ease, box-shadow .4s ease;
@@ -151,11 +146,11 @@ body > *:not(#particle-bg):not(#menuOverlay) {
 }
 
 /* =================================
-   SCROLL NAVBAR (Desktop - Fixed Without Shape Change)
+   SCROLL NAVBAR (Desktop)
 ================================= */
 
 #navbar.scrolled {
-    background: rgba(9, 9, 9, 0.95) !important; /* സ്ക്രോൾ ചെയ്യുമ്പോൾ ബ്ലാക്ക് ബാക്ക്ഗ്രൗണ്ട് */
+    background: rgba(9, 9, 9, 0.95) !important;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     padding: 16px 6% !important; 
@@ -172,7 +167,7 @@ body > *:not(#particle-bg):not(#menuOverlay) {
 }
 
 /* =================================
-   HERO
+   HERO & TYPING EFFECT
 ================================= */
 
 .hero {
@@ -212,16 +207,27 @@ body > *:not(#particle-bg):not(#menuOverlay) {
 .hero h1 {
     font-size: clamp(55px, 7.5vw, 105px);
     font-weight: 800;
-    line-height: .98;
+    line-height: 1.1;
     letter-spacing: -5px;
 }
 
-.hero h1 span {
-    display: block;
+.hero h1 .typing-text {
     color: var(--accent);
     font-family: 'Playfair Display', serif;
     font-style: italic;
     font-weight: 600;
+}
+
+.hero h1 .cursor {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 300;
+    animation: blink 0.75s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
 }
 
 .hero-description {
@@ -805,10 +811,9 @@ footer span {
         top: 0 !important;
         left: 0 !important;
         width: 100% !important;
-        border: 1px solid rgba(255,255,255,0) !important; /* വൈറ്റ് ഫ്ലാഷ് പൂർണ്ണമായും ഒഴിവാക്കാൻ */
+        border: 1px solid rgba(255,255,255,0) !important;
         border-radius: 0 !important;
         box-shadow: none !important;
-        /* transition മാറ്റി ആവശ്യമുള്ളവ മാത്രം ആക്കി ഫ്ലാഷ് ഒഴിവാക്കി */
         transition: background-color .4s ease, border-color .4s ease, border-radius .4s ease, padding .4s ease, width .4s ease, top .4s ease, left .4s ease, box-shadow .4s ease !important;
     }
 
@@ -926,7 +931,7 @@ footer span {
     }
 
     /* =================================
-       MOBILE SCROLL NAVBAR (Capsule Style)
+       MOBILE SCROLL NAVBAR
     ================================= */
 
     #navbar.scrolled {
@@ -944,7 +949,7 @@ footer span {
         backdrop-filter: blur(20px) !important;
         -webkit-backdrop-filter: blur(20px) !important;
         box-shadow: 0 8px 30px rgba(0,0,0,.3) !important;
-        z-index: 100005 !important; /* എല്ലാത്തിനും മുകളിൽ നിൽക്കാൻ */
+        z-index: 100005 !important;
     }
 
     #navbar.scrolled .nav-wrapper {
@@ -997,7 +1002,7 @@ footer span {
 
     .hero h1 {
         font-size: clamp(55px, 13vw, 75px);
-        line-height: 1.06;
+        line-height: 1.15;
         letter-spacing: -3px;
     }
 
@@ -1248,7 +1253,9 @@ footer span {
 <section class="hero" id="home">
     <div class="hero-content reveal">
         <p class="eyebrow">Independent Creative Artist</p>
-        <h1>Art Meets<span>Imagination.</span></h1>
+        <!-- Modified Heading with Typewriter Effect -->
+        <h1>Art Meets<br><span class="typing-text"></span><span class="cursor">|</span></h1>
+        
         <p class="hero-description">
             Hi, I'm Amir Kunjava — a visual artist and creative
             designer from Areekode. I transform ideas into
@@ -1269,10 +1276,6 @@ footer span {
         <div class="triangle t4"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/BVzTc19q/20261205-165532.png')"></div></div>
         <div class="triangle t5"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/tWfkSLF/20261205-165305.png')"></div></div>
         <div class="triangle t6"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/39p8SRr5/20261205-165041.png')"></div></div>
-    </div>
-
-    <div class="scroll-note">
-        <i class="fa-solid fa-arrow-down"></i> Scroll to explore
     </div>
 </section>
 
@@ -1453,7 +1456,6 @@ const menuIcon = menuBtn.querySelector("i");
 function openMenu() {
     navLinks.classList.add("active");
     menuOverlay.classList.add("active");
-    document.body.classList.add("menu-open"); 
     menuBtn.setAttribute("aria-expanded", "true");
     menuOverlay.setAttribute("aria-hidden", "false");
     menuIcon.className = "fa-solid fa-xmark";
@@ -1462,7 +1464,6 @@ function openMenu() {
 function closeMenu() {
     navLinks.classList.remove("active");
     menuOverlay.classList.remove("active");
-    document.body.classList.remove("menu-open"); 
     menuBtn.setAttribute("aria-expanded", "false");
     menuOverlay.setAttribute("aria-hidden", "true");
     menuIcon.className = "fa-solid fa-bars";
@@ -1487,6 +1488,19 @@ navLinks.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", closeMenu);
 });
 
+/* CLOSE ON SWIPE OR SCROLL WHEN MENU IS OPEN */
+window.addEventListener("scroll", () => {
+    if (navLinks.classList.contains("active")) {
+        closeMenu();
+    }
+});
+
+window.addEventListener("touchmove", () => {
+    if (navLinks.classList.contains("active")) {
+        closeMenu();
+    }
+});
+
 /* ESCAPE KEY */
 document.addEventListener("keydown", e => {
     if (e.key === "Escape") closeMenu();
@@ -1496,6 +1510,46 @@ document.addEventListener("keydown", e => {
 window.addEventListener("resize", () => {
     if (window.innerWidth > 768) closeMenu();
 });
+
+
+/* =================================
+   TYPEWRITER EFFECT 
+================================= */
+const typingText = document.querySelector(".typing-text");
+// വാക്കുകൾ ഇവിടെ കൂട്ടുകയോ കുറയ്ക്കുകയോ ചെയ്യാം
+const words = ["Imagination", "Creativity", "Design", "Art"]; 
+let wordIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+function typeEffect() {
+    const currentWord = words[wordIndex];
+    
+    if (isDeleting) {
+        typingText.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+    } else {
+        typingText.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+    }
+
+    // ടൈപ്പിംഗ് സ്പീഡ് സെറ്റ് ചെയ്യാം 
+    let typeSpeed = isDeleting ? 80 : 120;
+
+    if (!isDeleting && charIndex === currentWord.length) {
+        typeSpeed = 1800; // ടൈപ്പ് ചെയ്തതിന് ശേഷം നിൽക്കുന്ന സമയം
+        isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        typeSpeed = 400; // അടുത്ത വാക്ക് തുടങ്ങുന്നതിന് മുമ്പുള്ള സമയം
+    }
+
+    setTimeout(typeEffect, typeSpeed);
+}
+
+document.addEventListener("DOMContentLoaded", typeEffect);
+
 
 /* REVEAL ANIMATION */
 const revealObserver = new IntersectionObserver((entries) => {
