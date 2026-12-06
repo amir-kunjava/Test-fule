@@ -617,7 +617,7 @@ body > *:not(#particle-bg):not(#menuOverlay) {
 }
 
 /* =================================
-   TOOLS
+   TOOLS (UPDATED SIZE & COLOR)
 ================================= */
 
 .tools-grid {
@@ -635,13 +635,19 @@ body > *:not(#particle-bg):not(#menuOverlay) {
     align-items: center;
     border-radius: 8px;
     transition: .3s;
+    padding: 15px; /* ഇമേജ് ബോർഡറിൽ മുട്ടാതിരിക്കാൻ */
 }
 
 .tool-card img {
-    width: 55px;
-    height: 55px;
+    width: 75%; /* ബോക്സിന്റെ 75% വലിപ്പം */
+    height: 75%; 
+    max-width: 85px; 
+    max-height: 85px;
     object-fit: contain;
-    transition: .3s;
+    transition: transform .3s, filter .3s;
+    
+    /* ഇമേജിനെ വെബ്സൈറ്റ് തീം കളറിലേക്ക് (Accent color) മാറ്റാനുള്ള ഫിൽറ്റർ */
+    filter: brightness(0) saturate(100%) invert(90%) sepia(21%) saturate(1142%) hue-rotate(30deg) brightness(101%) contrast(91%);
 }
 
 .tool-card:hover {
@@ -1127,7 +1133,7 @@ footer span {
         gap: 35px;
     }
 
-    /* TOOLS MOBILE */
+    /* TOOLS MOBILE (UPDATED FOR MOBILE) */
 
     .tools-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1139,8 +1145,8 @@ footer span {
     }
     
     .tool-card img {
-        width: 42px;
-        height: 42px;
+        max-width: 65px;
+        max-height: 65px;
     }
 
     /* CONTACT MOBILE */
@@ -1253,7 +1259,7 @@ footer span {
 <section class="hero" id="home">
     <div class="hero-content reveal">
         <p class="eyebrow">Independent Creative Artist</p>
-        <!-- Modified Heading with Typewriter Effect -->
+        
         <h1>Art Meets<br><span class="typing-text"></span><span class="cursor">|</span></h1>
         
         <p class="hero-description">
@@ -1276,6 +1282,10 @@ footer span {
         <div class="triangle t4"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/BVzTc19q/20261205-165532.png')"></div></div>
         <div class="triangle t5"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/tWfkSLF/20261205-165305.png')"></div></div>
         <div class="triangle t6"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/39p8SRr5/20261205-165041.png')"></div></div>
+    </div>
+
+    <div class="scroll-note">
+        <i class="fa-solid fa-arrow-down"></i> Scroll to explore
     </div>
 </section>
 
@@ -1516,8 +1526,7 @@ window.addEventListener("resize", () => {
    TYPEWRITER EFFECT 
 ================================= */
 const typingText = document.querySelector(".typing-text");
-// വാക്കുകൾ ഇവിടെ കൂട്ടുകയോ കുറയ്ക്കുകയോ ചെയ്യാം
-const words = ["Imagination", "Creativity", "Design", "Art"]; 
+const words = ["Imagination.", "Creativity.", "Design.", "Art."]; 
 let wordIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
@@ -1533,16 +1542,15 @@ function typeEffect() {
         charIndex++;
     }
 
-    // ടൈപ്പിംഗ് സ്പീഡ് സെറ്റ് ചെയ്യാം 
     let typeSpeed = isDeleting ? 80 : 120;
 
     if (!isDeleting && charIndex === currentWord.length) {
-        typeSpeed = 1800; // ടൈപ്പ് ചെയ്തതിന് ശേഷം നിൽക്കുന്ന സമയം
+        typeSpeed = 1800; 
         isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         wordIndex = (wordIndex + 1) % words.length;
-        typeSpeed = 400; // അടുത്ത വാക്ക് തുടങ്ങുന്നതിന് മുമ്പുള്ള സമയം
+        typeSpeed = 400; 
     }
 
     setTimeout(typeEffect, typeSpeed);
