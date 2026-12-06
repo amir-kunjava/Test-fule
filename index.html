@@ -66,6 +66,32 @@ button {
     font: inherit;
 }
 
+/* ================= PARTICLE BACKGROUND ================= */
+
+#particle-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Keep website content above particles */
+
+body > *:not(#particle-bg) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Transparent section backgrounds */
+
+#works,
+#services,
+#tools {
+    background: rgba(16,16,16,.78);
+}
+
 /* ================= NAVBAR ================= */
 
 #navbar {
@@ -399,10 +425,6 @@ button {
 
 /* ================= WORKS ================= */
 
-#works {
-    background: #101010;
-}
-
 .works-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -539,10 +561,6 @@ button {
 
 /* ================= SERVICES ================= */
 
-#services {
-    background: #101010;
-}
-
 .services-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -622,10 +640,6 @@ button {
 }
 
 /* ================= TOOLS ================= */
-
-#tools {
-    background: #101010;
-}
 
 .tools-grid {
     display: grid;
@@ -988,7 +1002,7 @@ footer span {
 
 }
 
-    @media (max-width: 768px) {
+@media (max-width: 768px) {
 
     .hexagon-container {
         display: none !important;
@@ -998,7 +1012,7 @@ footer span {
         min-height: 650px;
     }
 
-    }
+}
 
 @media(prefers-reduced-motion: reduce) {
     *,
@@ -1014,6 +1028,10 @@ footer span {
 </head>
 
 <body>
+
+<!-- ================= PARTICLE BACKGROUND ================= -->
+
+<canvas id="particle-bg"></canvas>
 
 <!-- ================= NAVBAR ================= -->
 
@@ -1673,7 +1691,278 @@ document.addEventListener("dragstart", (e) => {
 
 });
 
+
+/* ================= PARTICLE NETWORK ================= */
+
+const particleCanvas = document.getElementById("particle-bg");
+const particleCtx = particleCanvas.getContext("2d");
+
+let particleWidth;
+let particleHeight;
+let particleArray = [];
+
+const particleSettings = {
+
+    count: 95,
+
+    speed: 0.35,
+
+    distance: 140,
+
+    mouseRadius: 170,
+
+    color: "200, 241, 105"
+
+};
+
+const particleMouse = {
+
+    x: null,
+
+    y: null
+
+};
+
+
+/* CREATE PARTICLES */
+
+function initParticles() {
+
+    particleWidth = window.innerWidth;
+    particleHeight = window.innerHeight;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    particleCanvas.width = particleWidth * dpr;
+    particleCanvas.height = particleHeight * dpr;
+
+    particleCanvas.style.width = particleWidth + "px";
+    particleCanvas.style.height = particleHeight + "px";
+
+    particleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    particleArray = [];
+
+    const count = Math.min(
+        particleSettings.count,
+        Math.floor(particleWidth * particleHeight / 11000)
+    );
+
+    for (let i = 0; i < count; i++) {
+
+        particleArray.push({
+
+            x: Math.random() * particleWidth,
+
+            y: Math.random() * particleHeight,
+
+            vx: (Math.random() - 0.5) * particleSettings.speed,
+
+            vy: (Math.random() - 0.5) * particleSettings.speed,
+
+            radius: Math.random() * 1.4 + 1
+
+        });
+
+    }
+
+}
+
+
+/* DRAW PARTICLES */
+
+function drawParticles() {
+
+    particleCtx.clearRect(
+        0,
+        0,
+        particleWidth,
+        particleHeight
+    );
+
+
+    /* PARTICLE MOVEMENT */
+
+    particleArray.forEach(p => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+
+        // Screen boundaries
+
+        if (p.x < 0 || p.x > particleWidth) {
+            p.vx *= -1;
+        }
+
+        if (p.y < 0 || p.y > particleHeight) {
+            p.vy *= -1;
+        }
+
+
+        // Mouse and touch interaction
+
+        if (particleMouse.x !== null) {
+
+            const dx = p.x - particleMouse.x;
+
+            const dy = p.y - particleMouse.y;
+
+            const distance = Math.hypot(dx, dy);
+
+            if (
+                distance < particleSettings.mouseRadius &&
+                distance > 0
+            ) {
+
+                const force =
+                    (particleSettings.mouseRadius - distance) /
+                    particleSettings.mouseRadius;
+
+                p.x += (dx / distance) * force * 1.2;
+
+                p.y += (dy / distance) * force * 1.2;
+
+            }
+
+        }
+
+
+        // Draw dots
+
+        particleCtx.beginPath();
+
+        particleCtx.arc(
+            p.x,
+            p.y,
+            p.radius,
+            0,
+            Math.PI * 2
+        );
+
+        particleCtx.fillStyle =
+            `rgba(${particleSettings.color}, 0.8)`;
+
+        particleCtx.fill();
+
+    });
+
+
+    /* CONNECT PARTICLES */
+
+    for (let i = 0; i < particleArray.length; i++) {
+
+        for (let j = i + 1; j < particleArray.length; j++) {
+
+            const a = particleArray[i];
+
+            const b = particleArray[j];
+
+            const distance = Math.hypot(
+                a.x - b.x,
+                a.y - b.y
+            );
+
+
+            if (distance < particleSettings.distance) {
+
+                const opacity =
+                    (1 - distance / particleSettings.distance) * 0.4;
+
+                particleCtx.beginPath();
+
+                particleCtx.moveTo(a.x, a.y);
+
+                particleCtx.lineTo(b.x, b.y);
+
+                particleCtx.strokeStyle =
+                    `rgba(${particleSettings.color}, ${opacity})`;
+
+                particleCtx.lineWidth = 0.8;
+
+                particleCtx.stroke();
+
+            }
+
+        }
+
+    }
+
+
+    requestAnimationFrame(drawParticles);
+
+}
+
+
+/* MOUSE INTERACTION */
+
+window.addEventListener("mousemove", e => {
+
+    particleMouse.x = e.clientX;
+
+    particleMouse.y = e.clientY;
+
+});
+
+
+window.addEventListener("mouseout", e => {
+
+    if (!e.relatedTarget) {
+
+        particleMouse.x = null;
+
+        particleMouse.y = null;
+
+    }
+
+});
+
+
+/* TOUCH INTERACTION */
+
+window.addEventListener("touchmove", e => {
+
+    if (e.touches.length > 0) {
+
+        particleMouse.x = e.touches[0].clientX;
+
+        particleMouse.y = e.touches[0].clientY;
+
+    }
+
+}, { passive: true });
+
+
+window.addEventListener("touchend", () => {
+
+    particleMouse.x = null;
+
+    particleMouse.y = null;
+
+});
+
+
+window.addEventListener("touchcancel", () => {
+
+    particleMouse.x = null;
+
+    particleMouse.y = null;
+
+});
+
+
+/* RESIZE */
+
+window.addEventListener("resize", initParticles);
+
+
+/* START PARTICLE ANIMATION */
+
+initParticles();
+
+drawParticles();
+
 </script>
 
 </body>
-    </html>
+</html>
