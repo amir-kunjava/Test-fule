@@ -617,7 +617,7 @@ body > *:not(#particle-bg):not(#menuOverlay) {
 }
 
 /* =================================
-   TOOLS (UPDATED SIZE & COLOR)
+   TOOLS
 ================================= */
 
 .tools-grid {
@@ -635,19 +635,19 @@ body > *:not(#particle-bg):not(#menuOverlay) {
     align-items: center;
     border-radius: 8px;
     transition: .3s;
-    padding: 15px; /* ഇമേജ് ബോർഡറിൽ മുട്ടാതിരിക്കാൻ */
 }
 
 .tool-card img {
-    width: 75%; /* ബോക്സിന്റെ 75% വലിപ്പം */
-    height: 75%; 
-    max-width: 85px; 
-    max-height: 85px;
+    /* പഴയ സൈസിന് പകരം ബോക്സിൽ നിറഞ്ഞുനിൽക്കാൻ % കൊടുത്തു */
+    width: 65%;
+    height: 65%;
+    max-width: 80px; 
+    max-height: 80px;
     object-fit: contain;
-    transition: transform .3s, filter .3s;
+    transition: all .35s ease;
     
-    /* ഇമേജിനെ വെബ്സൈറ്റ് തീം കളറിലേക്ക് (Accent color) മാറ്റാനുള്ള ഫിൽറ്റർ */
-    filter: brightness(0) saturate(100%) invert(90%) sepia(21%) saturate(1142%) hue-rotate(30deg) brightness(101%) contrast(91%);
+    /* തീമുമായി മാച്ച് ചെയ്യാൻ grayscale ഉം opacity ഉം ചേർത്തു */
+    filter: grayscale(100%) opacity(0.6);
 }
 
 .tool-card:hover {
@@ -656,7 +656,9 @@ body > *:not(#particle-bg):not(#menuOverlay) {
 }
 
 .tool-card:hover img {
-    transform: scale(1.12);
+    transform: scale(1.15);
+    /* ഹൂവർ ചെയ്യുമ്പോൾ പഴയ ഒറിജിനൽ കളറിലേക്ക് മാറാൻ */
+    filter: grayscale(0%) opacity(1);
 }
 
 /* =================================
@@ -1133,7 +1135,7 @@ footer span {
         gap: 35px;
     }
 
-    /* TOOLS MOBILE (UPDATED FOR MOBILE) */
+    /* TOOLS MOBILE */
 
     .tools-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1144,9 +1146,10 @@ footer span {
         min-height: 100px;
     }
     
+    /* മൊബൈലിലെ ഹാർഡ്‌കോഡ് ചെയ്ത വലിപ്പം കളഞ്ഞു */
     .tool-card img {
-        max-width: 65px;
-        max-height: 65px;
+        width: 60%;
+        height: 60%;
     }
 
     /* CONTACT MOBILE */
@@ -1259,7 +1262,7 @@ footer span {
 <section class="hero" id="home">
     <div class="hero-content reveal">
         <p class="eyebrow">Independent Creative Artist</p>
-        
+        <!-- Modified Heading with Typewriter Effect -->
         <h1>Art Meets<br><span class="typing-text"></span><span class="cursor">|</span></h1>
         
         <p class="hero-description">
