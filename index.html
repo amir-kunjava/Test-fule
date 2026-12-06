@@ -387,9 +387,13 @@ body > *:not(#particle-bg):not(#menuOverlay) {
 }
 
 #works,
-#services,
-#tools {
+#services {
     background: rgba(16,16,16,.78);
+}
+
+#tools {
+    /* ബാക്ക്ഗ്രൗണ്ട് കളർ വെബ്സൈറ്റിന്റെ നോർമൽ കളർ ആയി നിലനിർത്തുന്നു */
+    background: transparent;
 }
 
 /* =================================
@@ -628,35 +632,35 @@ body > *:not(#particle-bg):not(#menuOverlay) {
 
 .tool-card {
     min-height: 130px;
-    background: #181818;
-    border: 1px solid var(--border);
+    /* സ്ട്രോക്കും ബാക്ക്ഗ്രൗണ്ടും പൂർണ്ണമായും ഒഴിവാക്കി */
+    background: transparent;
+    border: none;
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 8px;
     transition: .3s;
-    overflow: hidden; /* ഇമേജ് ബോക്സിന് പുറത്തേക്ക് പോകാതിരിക്കാൻ */
 }
 
-/* ഫുൾ കവർ സൈസും മാച്ചിങ് കളറും നൽകിയിരിക്കുന്നു */
 .tool-card img {
     width: 100%;
     height: 100%;
     max-width: 100%; 
     max-height: 100%;
-    object-fit: cover; /* ഇമേജ് ബോക്സിൽ മുഴുവനായി നിറഞ്ഞു നിൽക്കാൻ */
+    /* ഇമേജും അതിലെ സ്ട്രോക്കും കട്ട് ആയി പോകാതിരിക്കാൻ contain നൽകി */
+    object-fit: contain; 
     transition: all .35s ease;
-    filter: grayscale(100%) opacity(0.4); /* ഡാർക്ക് തീമുമായി മാച്ച് ചെയ്യാൻ */
+    /* ലൈറ്റ് പച്ച ആക്സെന്റ് കളർ (#c8f169) വരാൻ വേണ്ടിയുള്ള ഫിൽറ്റർ */
+    filter: brightness(0) saturate(100%) invert(88%) sepia(26%) saturate(830%) hue-rotate(42deg) brightness(106%) contrast(89%);
 }
 
 .tool-card:hover {
-    border-color: var(--accent);
     transform: translateY(-7px);
 }
 
 .tool-card:hover img {
-    transform: scale(1.15);
-    filter: grayscale(0%) opacity(1); /* ഹൂവർ ചെയ്യുമ്പോൾ ഒറിജിനൽ കളർ തിരികെ വരാൻ */
+    transform: scale(1.10);
+    /* ഹൂവർ ചെയ്യുമ്പോൾ ചെറുതായി ഒന്ന് തിളങ്ങാൻ ഒരു ചെറിയ drop-shadow കൂടെ ചേർത്തു */
+    filter: brightness(0) saturate(100%) invert(88%) sepia(26%) saturate(830%) hue-rotate(42deg) brightness(106%) contrast(89%) drop-shadow(0 8px 15px rgba(200, 241, 105, 0.4));
 }
 
 /* =================================
