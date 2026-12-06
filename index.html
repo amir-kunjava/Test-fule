@@ -635,19 +635,18 @@ body > *:not(#particle-bg):not(#menuOverlay) {
     align-items: center;
     border-radius: 8px;
     transition: .3s;
+    overflow: hidden; /* ഇമേജ് ബോക്സിന് പുറത്തേക്ക് പോകാതിരിക്കാൻ */
 }
 
+/* ഫുൾ കവർ സൈസും മാച്ചിങ് കളറും നൽകിയിരിക്കുന്നു */
 .tool-card img {
-    /* പഴയ സൈസിന് പകരം ബോക്സിൽ നിറഞ്ഞുനിൽക്കാൻ % കൊടുത്തു */
-    width: 65%;
-    height: 65%;
-    max-width: 80px; 
-    max-height: 80px;
-    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    max-width: 100%; 
+    max-height: 100%;
+    object-fit: cover; /* ഇമേജ് ബോക്സിൽ മുഴുവനായി നിറഞ്ഞു നിൽക്കാൻ */
     transition: all .35s ease;
-    
-    /* തീമുമായി മാച്ച് ചെയ്യാൻ grayscale ഉം opacity ഉം ചേർത്തു */
-    filter: grayscale(100%) opacity(0.6);
+    filter: grayscale(100%) opacity(0.4); /* ഡാർക്ക് തീമുമായി മാച്ച് ചെയ്യാൻ */
 }
 
 .tool-card:hover {
@@ -657,8 +656,7 @@ body > *:not(#particle-bg):not(#menuOverlay) {
 
 .tool-card:hover img {
     transform: scale(1.15);
-    /* ഹൂവർ ചെയ്യുമ്പോൾ പഴയ ഒറിജിനൽ കളറിലേക്ക് മാറാൻ */
-    filter: grayscale(0%) opacity(1);
+    filter: grayscale(0%) opacity(1); /* ഹൂവർ ചെയ്യുമ്പോൾ ഒറിജിനൽ കളർ തിരികെ വരാൻ */
 }
 
 /* =================================
@@ -1146,10 +1144,9 @@ footer span {
         min-height: 100px;
     }
     
-    /* മൊബൈലിലെ ഹാർഡ്‌കോഡ് ചെയ്ത വലിപ്പം കളഞ്ഞു */
     .tool-card img {
-        width: 60%;
-        height: 60%;
+        width: 100%;
+        height: 100%;
     }
 
     /* CONTACT MOBILE */
