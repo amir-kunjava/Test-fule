@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,20 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 
-<title>AMIR KUNJAVA — Visual Artist & Creative Designer</title>
-
-<link rel="icon" href="pages/home/images/favicon.png">
+<title>AMIR KUNJAVA — VREEL CREATION</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
-
-/* ================= GLOBAL ================= */
+/* =================================
+   GLOBAL
+================================= */
 
 :root {
     --bg: #090909;
@@ -44,6 +40,11 @@ html {
     scroll-padding-top: 100px;
 }
 
+/* മെനു ഓപ്പൺ ആകുമ്പോൾ സ്ക്രോളിംഗ് തടയാൻ */
+body.menu-open {
+    overflow: hidden;
+}
+
 body {
     background: var(--bg);
     color: var(--white);
@@ -66,7 +67,9 @@ button {
     font: inherit;
 }
 
-/* ================= PARTICLE BACKGROUND ================= */
+/* =================================
+   PARTICLE BACKGROUND
+================================= */
 
 #particle-bg {
     position: fixed;
@@ -77,31 +80,25 @@ button {
     pointer-events: none;
 }
 
-/* Keep website content above particles */
-
-body > *:not(#particle-bg) {
+body > *:not(#particle-bg):not(#menuOverlay) {
     position: relative;
     z-index: 1;
 }
 
-/* Transparent section backgrounds */
-
-#works,
-#services,
-#tools {
-    background: rgba(16,16,16,.78);
-}
-
-/* ================= NAVBAR ================= */
+/* =================================
+   NAVBAR DESKTOP
+================================= */
 
 #navbar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
+    position: fixed !important; /* എപ്പോഴും ഫിക്സഡ് ആയിരിക്കാൻ */
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
     padding: 22px 6%;
-    z-index: 1000;
-    transition: .35s;
+    z-index: 100005 !important; /* എല്ലാ കണ്ടെന്റിനും മുകളിൽ നിർത്താൻ */
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0); 
+    transition: background-color .4s ease, padding .4s ease, border-color .4s ease, box-shadow .4s ease;
 }
 
 .nav-wrapper {
@@ -112,6 +109,7 @@ body > *:not(#particle-bg) {
 
 .logos {
     width: 130px;
+    transition: all .35s ease;
 }
 
 .nav-links {
@@ -149,30 +147,40 @@ body > *:not(#particle-bg) {
     color: white;
     border: none;
     font-size: 24px;
+    cursor: pointer;
 }
 
-/* SCROLLED NAV */
+/* =================================
+   SCROLL NAVBAR (Desktop - Fixed Without Shape Change)
+================================= */
 
 #navbar.scrolled {
-    position: fixed;
-    top: 12px;
-    left: 4%;
-    width: 92%;
-    padding: 13px 25px;
-    border: 1px solid var(--border);
-    border-radius: 60px;
-    background: rgba(10,10,10,.88);
+    background: rgba(9, 9, 9, 0.95) !important; /* സ്ക്രോൾ ചെയ്യുമ്പോൾ ബ്ലാക്ക് ബാക്ക്ഗ്രൗണ്ട് */
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 16px 6% !important; 
+    border-bottom: 1px solid rgba(255,255,255,.05) !important;
+    box-shadow: 0 8px 30px rgba(0,0,0,.5);
 }
 
-/* ================= HERO ================= */
+/* =================================
+   MOBILE OVERLAY DEFAULT
+================================= */
+
+#menuOverlay {
+    display: none;
+}
+
+/* =================================
+   HERO
+================================= */
 
 .hero {
-    min-height: 760px;
+    min-height: unset; 
     position: relative;
     display: flex;
     align-items: center;
-    padding: 140px 8% 100px;
+    padding: 170px 8% 80px; 
     overflow: hidden;
 }
 
@@ -183,11 +191,7 @@ body > *:not(#particle-bg) {
     height: 600px;
     right: -200px;
     top: 50px;
-    background: radial-gradient(
-        circle,
-        rgba(200,241,105,.08),
-        transparent 70%
-    );
+    background: radial-gradient(circle, rgba(200,241,105,.08), transparent 70%);
     pointer-events: none;
 }
 
@@ -231,7 +235,7 @@ body > *:not(#particle-bg) {
 .hero-buttons {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
     margin-top: 35px;
 }
 
@@ -242,12 +246,6 @@ body > *:not(#particle-bg) {
     border-radius: 50px;
     font-size: 13px;
     font-weight: 700;
-    transition: .3s;
-}
-
-.btn-primary:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(200,241,105,.15);
 }
 
 .btn-outline {
@@ -256,25 +254,27 @@ body > *:not(#particle-bg) {
     display: flex;
     align-items: center;
     gap: 10px;
+    border: 1px solid var(--accent);
+    padding: 15px 24px;
+    border-radius: 50px;
 }
 
 .btn-outline i {
     color: var(--accent);
 }
 
-/* ================= HEXAGON ================= */
+/* =================================
+   HEXAGON
+================================= */
 
 .hexagon-container {
     --size: 210px;
     --gap: 5px;
-
     position: absolute;
     width: calc(var(--size) * 2);
     height: calc(var(--size) * 1.73205);
-
     left: 75%;
     top: 50%;
-
     transform: translate(-50%, -50%);
 }
 
@@ -282,16 +282,9 @@ body > *:not(#particle-bg) {
     position: absolute;
     width: var(--size);
     height: calc(var(--size) * .866025);
-
     left: 50%;
     top: 50%;
-
-    clip-path: polygon(
-        50% 0%,
-        0% 100%,
-        100% 100%
-    );
-
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
     transform-origin: 50% 0%;
     transition: transform .4s ease;
     overflow: hidden;
@@ -302,67 +295,29 @@ body > *:not(#particle-bg) {
     height: 100%;
     position: absolute;
     inset: 0;
-
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     transition: transform .5s;
 }
 
-.triangle:hover .image-placeholder {
-    transform: scale(1.12);
-}
+.t1 { transform: translate(-50%,0) rotate(0deg) translateY(var(--gap)); }
+.t2 { transform: translate(-50%,0) rotate(60deg) translateY(var(--gap)); }
+.t3 { transform: translate(-50%,0) rotate(120deg) translateY(var(--gap)); }
+.t4 { transform: translate(-50%,0) rotate(180deg) translateY(var(--gap)); }
+.t5 { transform: translate(-50%,0) rotate(240deg) translateY(var(--gap)); }
+.t6 { transform: translate(-50%,0) rotate(300deg) translateY(var(--gap)); }
 
-.t1 {
-    transform: translate(-50%,0) rotate(0deg) translateY(var(--gap));
-}
+.t1:hover { transform: translate(-50%,0) rotate(0deg) translateY(calc(var(--gap) + 10px)); }
+.t2:hover { transform: translate(-50%,0) rotate(60deg) translateY(calc(var(--gap) + 10px)); }
+.t3:hover { transform: translate(-50%,0) rotate(120deg) translateY(calc(var(--gap) + 10px)); }
+.t4:hover { transform: translate(-50%,0) rotate(180deg) translateY(calc(var(--gap) + 10px)); }
+.t5:hover { transform: translate(-50%,0) rotate(240deg) translateY(calc(var(--gap) + 10px)); }
+.t6:hover { transform: translate(-50%,0) rotate(300deg) translateY(calc(var(--gap) + 10px)); }
 
-.t2 {
-    transform: translate(-50%,0) rotate(60deg) translateY(var(--gap));
-}
-
-.t3 {
-    transform: translate(-50%,0) rotate(120deg) translateY(var(--gap));
-}
-
-.t4 {
-    transform: translate(-50%,0) rotate(180deg) translateY(var(--gap));
-}
-
-.t5 {
-    transform: translate(-50%,0) rotate(240deg) translateY(var(--gap));
-}
-
-.t6 {
-    transform: translate(-50%,0) rotate(300deg) translateY(var(--gap));
-}
-
-.t1:hover {
-    transform: translate(-50%,0) rotate(0deg) translateY(calc(var(--gap) + 10px));
-}
-
-.t2:hover {
-    transform: translate(-50%,0) rotate(60deg) translateY(calc(var(--gap) + 10px));
-}
-
-.t3:hover {
-    transform: translate(-50%,0) rotate(120deg) translateY(calc(var(--gap) + 10px));
-}
-
-.t4:hover {
-    transform: translate(-50%,0) rotate(180deg) translateY(calc(var(--gap) + 10px));
-}
-
-.t5:hover {
-    transform: translate(-50%,0) rotate(240deg) translateY(calc(var(--gap) + 10px));
-}
-
-.t6:hover {
-    transform: translate(-50%,0) rotate(300deg) translateY(calc(var(--gap) + 10px));
-}
-
-/* ================= SCROLL TEXT ================= */
+/* =================================
+   SCROLL NOTE
+================================= */
 
 .scroll-note {
     position: absolute;
@@ -381,10 +336,12 @@ body > *:not(#particle-bg) {
     color: var(--accent);
 }
 
-/* ================= COMMON SECTIONS ================= */
+/* =================================
+   GENERAL SECTIONS
+================================= */
 
 .section {
-    padding: 110px 8%;
+    padding: 90px 8%; 
 }
 
 .section-heading {
@@ -423,7 +380,15 @@ body > *:not(#particle-bg) {
     max-width: 300px;
 }
 
-/* ================= WORKS ================= */
+#works,
+#services,
+#tools {
+    background: rgba(16,16,16,.78);
+}
+
+/* =================================
+   PORTFOLIO
+================================= */
 
 .works-grid {
     display: grid;
@@ -491,7 +456,9 @@ body > *:not(#particle-bg) {
     transform: rotate(45deg);
 }
 
-/* ================= ABOUT ================= */
+/* =================================
+   ABOUT
+================================= */
 
 .about-section {
     display: grid;
@@ -559,7 +526,9 @@ body > *:not(#particle-bg) {
     margin-top: 5px;
 }
 
-/* ================= SERVICES ================= */
+/* =================================
+   SERVICES
+================================= */
 
 .services-grid {
     display: grid;
@@ -609,7 +578,9 @@ body > *:not(#particle-bg) {
     color: #333;
 }
 
-/* ================= CREATIVE PROCESS ================= */
+/* =================================
+   PROCESS
+================================= */
 
 .process-grid {
     display: grid;
@@ -639,7 +610,9 @@ body > *:not(#particle-bg) {
     line-height: 1.8;
 }
 
-/* ================= TOOLS ================= */
+/* =================================
+   TOOLS
+================================= */
 
 .tools-grid {
     display: grid;
@@ -674,11 +647,13 @@ body > *:not(#particle-bg) {
     transform: scale(1.12);
 }
 
-/* ================= CONTACT ================= */
+/* =================================
+   CONTACT
+================================= */
 
 .contact-section {
     text-align: center;
-    padding: 130px 8%;
+    padding: 100px 8%;
     position: relative;
     overflow: hidden;
 }
@@ -740,7 +715,9 @@ body > *:not(#particle-bg) {
     color: #000;
 }
 
-/* ================= FOOTER ================= */
+/* =================================
+   FOOTER
+================================= */
 
 footer {
     padding: 30px 8%;
@@ -760,7 +737,9 @@ footer span {
     color: var(--accent);
 }
 
-/* ================= REVEAL ANIMATION ================= */
+/* =================================
+   REVEAL ANIMATION
+================================= */
 
 .reveal {
     opacity: 0;
@@ -773,7 +752,9 @@ footer span {
     transform: translateY(0);
 }
 
-/* ================= MOBILE ================= */
+/* =================================
+   TABLET
+================================= */
 
 @media(max-width: 900px) {
 
@@ -808,105 +789,252 @@ footer span {
     }
 }
 
+/* =================================
+   MOBILE NAVIGATION
+================================= */
+
 @media(max-width: 768px) {
 
+    /* NAVBAR DEFAULT */
+
     #navbar {
-        padding: 15px 5%;
+        position: absolute !important; 
+        padding: 15px 5% !important;
+        background: transparent !important;
+        z-index: 100000 !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        border: 1px solid rgba(255,255,255,0) !important; /* വൈറ്റ് ഫ്ലാഷ് പൂർണ്ണമായും ഒഴിവാക്കാൻ */
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        /* transition മാറ്റി ആവശ്യമുള്ളവ മാത്രം ആക്കി ഫ്ലാഷ് ഒഴിവാക്കി */
+        transition: background-color .4s ease, border-color .4s ease, border-radius .4s ease, padding .4s ease, width .4s ease, top .4s ease, left .4s ease, box-shadow .4s ease !important;
+    }
+
+    .nav-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
     }
 
     .logos {
         width: 115px;
+        display: block; 
     }
 
     #menuBtn {
         display: block;
         cursor: pointer;
+        position: relative;
+        z-index: 100002 !important;
+        background: transparent;
+        color: white;
+        border: none;
+        font-size: 24px;
+        margin: 0;
+        padding: 0;
     }
 
+    /* FULL SCREEN BLUR OVERLAY */
+
+    #menuOverlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,.45);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        z-index: 99998 !important;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        cursor: pointer;
+        transition: opacity .4s ease, visibility .4s ease;
+    }
+
+    #menuOverlay.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    /* MENU BOX */
+
     .nav-links {
-        position: absolute;
-        top: 75px;
+        position: fixed;
+        top: 80px;
         left: 4%;
         width: 92%;
         display: flex;
         flex-direction: column;
+        align-items: stretch;
         gap: 0;
-        background: rgba(15,15,15,.97);
+        background: rgba(15,15,15,.97) !important;
         border: 1px solid var(--border);
+        box-shadow: 0 20px 60px rgba(0,0,0,.8);
         border-radius: 18px;
         overflow: hidden;
         max-height: 0;
         opacity: 0;
-        transition: .4s;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(0); 
+        z-index: 100001 !important;
+        transition: max-height .4s ease, opacity .4s ease, visibility .4s ease;
     }
 
     .nav-links.active {
         max-height: 450px;
         opacity: 1;
-        padding: 10px 0;
+        visibility: visible;
+        pointer-events: auto;
+        padding: 0; 
     }
 
     .nav-links li {
         width: 100%;
         text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08); 
+    }
+    
+    .nav-links li:last-child {
+        border-bottom: none;
     }
 
     .nav-links a {
         display: block;
         padding: 16px;
+        font-size: 15px;
     }
 
     .nav-contact {
-        display: inline-block !important;
-        border: none;
+        display: block !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 16px !important;
+        background: transparent;
     }
+
+    .nav-contact:hover {
+        background: var(--accent) !important;
+        color: #000 !important;
+    }
+
+    /* =================================
+       MOBILE SCROLL NAVBAR (Capsule Style)
+    ================================= */
 
     #navbar.scrolled {
-        top: 10px;
-        left: 3%;
-        width: 94%;
-        padding: 10px 18px;
+        position: fixed !important;
+        top: 10px !important;
+        left: 3% !important;
+        transform: none !important;
+        width: 94% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 10px 18px !important;
+        border: 1px solid rgba(255,255,255,.13) !important;
+        border-radius: 60px !important;
+        background: rgba(10,10,10,.95) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        box-shadow: 0 8px 30px rgba(0,0,0,.3) !important;
+        z-index: 100005 !important; /* എല്ലാത്തിനും മുകളിൽ നിൽക്കാൻ */
     }
 
+    #navbar.scrolled .nav-wrapper {
+        justify-content: space-between !important;
+        width: 100% !important;
+        gap: 0 !important;
+    }
+
+    #navbar.scrolled .logos {
+        display: block !important;
+        opacity: 1 !important;
+        filter: none !important;
+    }
+
+    #navbar.scrolled #menuBtn {
+        display: block !important;
+        margin-right: 10px !important;
+        padding: 0 !important;
+    }
+
+    #navbar.scrolled .nav-links {
+        top: 75px !important;
+        left: 4% !important;
+        width: 92% !important;
+        transform: none !important;
+    }
+
+    /* =================================
+       HERO MOBILE
+    ================================= */
+
     .hero {
-        min-height: 800px;
+        min-height: unset;
         display: block;
-        padding: 135px 6% 50px;
+        padding: 140px 6% 50px;
     }
 
     .hero-content {
         width: 100%;
+        max-width: none;
+        margin: 0;
+        text-align: left;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
     }
 
     .hero h1 {
         font-size: clamp(55px, 13vw, 75px);
+        line-height: 1.06;
         letter-spacing: -3px;
     }
 
     .hero-description {
-        font-size: 13px;
         max-width: 350px;
+        font-size: 13px;
+        line-height: 1.85;
         margin-top: 20px;
     }
 
     .hero-buttons {
-        margin-top: 23px;
+        display: flex;
+        flex-direction: row !important; 
+        flex-wrap: nowrap;
+        gap: 12px;
+        margin-top: 28px;
     }
 
-    .hexagon-container {
-        --size: 135px;
-        --gap: 4px;
-        left: 50%;
-        top: 73%;
+    .btn-primary, .btn-outline {
+        padding: 12px 18px; 
+        font-size: 12px;
+        white-space: nowrap; 
     }
 
     .scroll-note {
-        bottom: 15px;
         left: 6%;
+        bottom: 15px;
     }
 
+    .hexagon-container {
+        display: none !important;
+    }
+
+    /* SECTIONS MOBILE */
+
     .section {
-        padding: 75px 6%;
+        padding: 50px 6%;
     }
 
     .section-heading {
@@ -914,9 +1042,20 @@ footer span {
         margin-bottom: 35px;
     }
 
+    .section-title {
+        font-size: clamp(35px, 9vw, 48px);
+        letter-spacing: -1.5px;
+        line-height: 1.15;
+    }
+
     .section-description {
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 1.8;
         margin-top: 18px;
     }
+
+    /* PORTFOLIO MOBILE */
 
     .works-grid {
         grid-template-columns: 1fr;
@@ -925,7 +1064,18 @@ footer span {
 
     .work-image {
         height: 290px;
+        aspect-ratio: auto;
     }
+
+    .work-info {
+        padding: 16px 2px;
+    }
+
+    .work-info h3 {
+        font-size: 17px;
+    }
+
+    /* ABOUT MOBILE */
 
     .about-section {
         grid-template-columns: 1fr;
@@ -936,85 +1086,119 @@ footer span {
         min-height: 300px;
     }
 
+    .about-text p {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
     .about-stats {
         gap: 30px;
     }
+
+    /* SERVICES MOBILE */
 
     .services-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
     .service-card {
-        padding: 25px 15px;
         min-height: 165px;
+        padding: 25px 15px;
     }
 
+    .service-card i {
+        font-size: 23px;
+        margin-bottom: 22px;
+    }
+    
     .service-card h3 {
         font-size: 14px;
     }
+
+    /* PROCESS MOBILE */
 
     .process-grid {
         grid-template-columns: 1fr;
         gap: 35px;
     }
 
+    /* TOOLS MOBILE */
+
     .tools-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 10px;
     }
-
+    
     .tool-card {
         min-height: 100px;
     }
-
+    
     .tool-card img {
         width: 42px;
         height: 42px;
     }
 
+    /* CONTACT MOBILE */
+
     .contact-section {
-        padding: 90px 6%;
+        padding: 70px 6%;
     }
 
     .contact-section h2 {
+        font-size: clamp(40px, 10vw, 58px);
+        line-height: 1.15;
         letter-spacing: -2px;
     }
-
+    
     footer {
         flex-direction: column;
         text-align: center;
     }
 }
 
-@media(max-width: 380px) {
+/* =================================
+   SMALL MOBILE
+================================= */
 
-    .hero h1 {
-        font-size: 51px;
-    }
-
-    .hexagon-container {
-        --size: 120px;
-    }
-
-    .work-image {
-        height: 240px;
-    }
-
-}
-
-@media (max-width: 768px) {
-
-    .hexagon-container {
-        display: none !important;
-    }
+@media(max-width: 400px) {
 
     .hero {
-        min-height: 650px;
+        min-height: unset;
+        padding-top: 120px;
     }
 
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero-buttons {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .services-grid {
+        gap: 0;
+    }
+
+    .service-card {
+        padding: 20px 12px;
+    }
+
+    .tools-grid {
+        gap: 9px;
+    }
+
+    #navbar.scrolled {
+        padding: 8px 15px !important;
+    }
 }
 
+/* =================================
+   REDUCED MOTION
+================================= */
+
 @media(prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -1023,946 +1207,404 @@ footer span {
         animation-duration: .01ms !important;
     }
 }
-
 </style>
 </head>
-
 <body>
 
-<!-- ================= PARTICLE BACKGROUND ================= -->
-
+<!-- PARTICLE CANVAS -->
 <canvas id="particle-bg"></canvas>
 
-<!-- ================= NAVBAR ================= -->
+<!-- MENU OUTSIDE CLICK OVERLAY -->
+<div id="menuOverlay" aria-hidden="true"></div>
 
+<!-- =================================
+     NAVBAR
+================================= -->
 <header id="navbar">
-
     <div class="nav-wrapper">
-
         <a href="#home" class="logo">
-            <img src="pages/home/images/logo.png"
-                 class="logos"
-                 alt="VREEL CREATION">
+            <img src="pages/home/images/logo.png" class="logos" alt="VREEL CREATION">
         </a>
 
         <ul class="nav-links" id="navLinks">
-
             <li><a href="#home">Home</a></li>
             <li><a href="#works">Portfolio</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#tools">Tools</a></li>
             <li><a href="#contact" class="nav-contact">Let's Talk ↗</a></li>
-
         </ul>
 
-        <button id="menuBtn" aria-label="Toggle navigation">
+        <button id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
             <i class="fa-solid fa-bars"></i>
         </button>
-
     </div>
-
 </header>
 
 
-<!-- ================= HERO ================= -->
-
+<!-- =================================
+     HERO
+================================= -->
 <section class="hero" id="home">
-
     <div class="hero-content reveal">
-
-        <p class="eyebrow">
-            Independent Creative Artist
-        </p>
-
-        <h1>
-            Art Meets
-            <span>Imagination.</span>
-        </h1>
-
+        <p class="eyebrow">Independent Creative Artist</p>
+        <h1>Art Meets<span>Imagination.</span></h1>
         <p class="hero-description">
             Hi, I'm Amir Kunjava — a visual artist and creative
             designer from Areekode. I transform ideas into
             meaningful visual experiences through design,
             typography and creativity.
         </p>
-
         <div class="hero-buttons">
-
-            <a href="#works" class="btn-primary">
-                Explore My Work <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-
-            <a href="#about" class="btn-outline">
-                Discover Me <i class="fa-solid fa-arrow-down"></i>
-            </a>
-
+            <a href="#works" class="btn-primary">Explore My Work <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a href="#about" class="btn-outline">Discover Me <i class="fa-solid fa-arrow-down"></i></a>
         </div>
-
     </div>
 
-
-    <!-- HEXAGON -->
-
+    <!-- HEXAGON IMAGES -->
     <div class="hexagon-container">
-
-        <div class="triangle t1">
-            <div class="image-placeholder"
-            style="background-image:url('https://i.ibb.co/BKV8XgcC/20261205-065537.png')">
-            </div>
-        </div>
-
-        <div class="triangle t2">
-            <div class="image-placeholder"
-            style="background-image:url('https://i.ibb.co/zhpP6nz4/20261205-165830.png')">
-            </div>
-        </div>
-
-        <div class="triangle t3">
-            <div class="image-placeholder"
-            style="background-image:url('https://i.ibb.co/xqyZh5t2/20261205-165648.png')">
-            </div>
-        </div>
-
-        <div class="triangle t4">
-            <div class="image-placeholder"
-            style="background-image:url('https://i.ibb.co/BVzTc19q/20261205-165532.png')">
-            </div>
-        </div>
-
-        <div class="triangle t5">
-            <div class="image-placeholder"
-            style="background-image:url('https://i.ibb.co/tWfkSLF/20261205-165305.png')">
-            </div>
-        </div>
-
-        <div class="triangle t6">
-            <div class="image-placeholder"
-            style="background-image:url('https://i.ibb.co/39p8SRr5/20261205-165041.png')">
-            </div>
-        </div>
-
+        <div class="triangle t1"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/BKV8XgcC/20261205-065537.png')"></div></div>
+        <div class="triangle t2"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/zhpP6nz4/20261205-165830.png')"></div></div>
+        <div class="triangle t3"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/xqyZh5t2/20261205-165648.png')"></div></div>
+        <div class="triangle t4"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/BVzTc19q/20261205-165532.png')"></div></div>
+        <div class="triangle t5"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/tWfkSLF/20261205-165305.png')"></div></div>
+        <div class="triangle t6"><div class="image-placeholder" style="background-image:url('https://i.ibb.co/39p8SRr5/20261205-165041.png')"></div></div>
     </div>
 
     <div class="scroll-note">
-        <i class="fa-solid fa-arrow-down"></i>
-        Scroll to explore
+        <i class="fa-solid fa-arrow-down"></i> Scroll to explore
     </div>
-
 </section>
 
 
-<!-- ================= PORTFOLIO ================= -->
-
+<!-- =================================
+     PORTFOLIO
+================================= -->
 <section class="section" id="works">
-
     <div class="section-heading reveal">
-
         <div>
             <p class="section-label">Selected Creations / 01</p>
-            <h2 class="section-title">
-                My Creative <span>Works.</span>
-            </h2>
+            <h2 class="section-title">My Creative <span>Works.</span></h2>
         </div>
-
-        <p class="section-description">
-            A collection of visual experiments, creative ideas
-            and artistic expressions.
-        </p>
-
+        <p class="section-description">A collection of visual experiments, creative ideas and artistic expressions.</p>
     </div>
-
 
     <div class="works-grid">
-
         <article class="work-card reveal">
-
-            <div class="work-image">
-                <img src="https://i.ibb.co/BKV8XgcC/20261205-065537.png"
-                     alt="Creative artwork">
-            </div>
-
-            <div class="work-info">
-                <div>
-                    <h3>Visual Design</h3>
-                    <p>Creative Direction / Graphic Design</p>
-                </div>
-                <div class="work-arrow">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </div>
-
+            <div class="work-image"><img src="https://i.ibb.co/BKV8XgcC/20261205-065537.png" alt="Visual Design"></div>
+            <div class="work-info"><div><h3>Visual Design</h3><p>Creative Direction / Graphic Design</p></div><div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div>
         </article>
-
-
         <article class="work-card reveal">
-
-            <div class="work-image">
-                <img src="https://i.ibb.co/zhpP6nz4/20261205-165830.png"
-                     alt="Creative artwork">
-            </div>
-
-            <div class="work-info">
-                <div>
-                    <h3>Digital Artwork</h3>
-                    <p>Digital Art / Visual Communication</p>
-                </div>
-                <div class="work-arrow">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </div>
-
+            <div class="work-image"><img src="https://i.ibb.co/zhpP6nz4/20261205-165830.png" alt="Digital Artwork"></div>
+            <div class="work-info"><div><h3>Digital Artwork</h3><p>Digital Art / Visual Communication</p></div><div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div>
         </article>
-
-
         <article class="work-card reveal">
-
-            <div class="work-image">
-                <img src="https://i.ibb.co/xqyZh5t2/20261205-165648.png"
-                     alt="Creative artwork">
-            </div>
-
-            <div class="work-info">
-                <div>
-                    <h3>Creative Composition</h3>
-                    <p>Art Direction / Design</p>
-                </div>
-                <div class="work-arrow">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </div>
-
+            <div class="work-image"><img src="https://i.ibb.co/xqyZh5t2/20261205-165648.png" alt="Creative Composition"></div>
+            <div class="work-info"><div><h3>Creative Composition</h3><p>Art Direction / Design</p></div><div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div>
         </article>
-
-
         <article class="work-card reveal">
-
-            <div class="work-image">
-                <img src="https://i.ibb.co/BVzTc19q/20261205-165532.png"
-                     alt="Creative artwork">
-            </div>
-
-            <div class="work-info">
-                <div>
-                    <h3>Artistic Expression</h3>
-                    <p>Visual Art / Creative Design</p>
-                </div>
-                <div class="work-arrow">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </div>
-
+            <div class="work-image"><img src="https://i.ibb.co/BVzTc19q/20261205-165532.png" alt="Artistic Expression"></div>
+            <div class="work-info"><div><h3>Artistic Expression</h3><p>Visual Art / Creative Design</p></div><div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div>
         </article>
-
-
         <article class="work-card reveal">
-
-            <div class="work-image">
-                <img src="https://i.ibb.co/tWfkSLF/20261205-165305.png"
-                     alt="Creative artwork">
-            </div>
-
-            <div class="work-info">
-                <div>
-                    <h3>Typography Art</h3>
-                    <p>Typography / Lettering</p>
-                </div>
-                <div class="work-arrow">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </div>
-
+            <div class="work-image"><img src="https://i.ibb.co/tWfkSLF/20261205-165305.png" alt="Typography Art"></div>
+            <div class="work-info"><div><h3>Typography Art</h3><p>Typography / Lettering</p></div><div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div>
         </article>
-
-
         <article class="work-card reveal">
-
-            <div class="work-image">
-                <img src="https://i.ibb.co/39p8SRr5/20261205-165041.png"
-                     alt="Creative artwork">
-            </div>
-
-            <div class="work-info">
-                <div>
-                    <h3>Creative Project</h3>
-                    <p>Art / Design Exploration</p>
-                </div>
-                <div class="work-arrow">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </div>
-            </div>
-
+            <div class="work-image"><img src="https://i.ibb.co/39p8SRr5/20261205-165041.png" alt="Creative Project"></div>
+            <div class="work-info"><div><h3>Creative Project</h3><p>Art / Design Exploration</p></div><div class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div></div>
         </article>
-
     </div>
-
 </section>
 
 
-<!-- ================= ABOUT ================= -->
-
+<!-- =================================
+     ABOUT
+================================= -->
 <section class="section" id="about">
-
     <div class="about-section">
-
         <div class="about-visual reveal">
-
-            <div class="about-mark">
-                <span>A.</span>
-            </div>
-
+            <div class="about-mark"><span>A.</span></div>
         </div>
-
-
         <div class="about-text reveal">
-
             <p class="section-label">Behind the Creativity / 02</p>
-
-            <h2 class="section-title">
-                The Artist <span>Behind</span> The Art.
-            </h2>
-
+            <h2 class="section-title">The Artist <span>Behind</span> The Art.</h2>
             <p>
-                I'm Amir Kunjava, an independent visual artist
-                and creative designer from Areekode.
-
-                My creative journey is driven by curiosity,
-                imagination and a passion for visual storytelling.
-
-                From graphic design and logo creation to
-                typography, calligraphy and traditional art,
+                I'm Amir Kunjava, an independent visual artist and creative designer from Areekode.
+                My creative journey is driven by curiosity, imagination and a passion for visual storytelling.
+                From graphic design and logo creation to typography, calligraphy and traditional art,
                 I enjoy exploring different forms of creativity.
-
-                I believe every design has a story, and every
-                detail has the power to make that story memorable.
             </p>
-
             <div class="about-stats">
-
-                <div class="stat">
-                    <h3>08+</h3>
-                    <p>Creative Disciplines</p>
-                </div>
-
-                <div class="stat">
-                    <h3>∞</h3>
-                    <p>Creative Possibilities</p>
-                </div>
-
+                <div class="stat"><h3>08+</h3><p>Creative Disciplines</p></div>
+                <div class="stat"><h3>∞</h3><p>Creative Possibilities</p></div>
             </div>
-
         </div>
-
     </div>
-
 </section>
 
 
-<!-- ================= SERVICES ================= -->
-
+<!-- =================================
+     SERVICES
+================================= -->
 <section class="section" id="services">
-
     <div class="section-heading reveal">
-
         <div>
             <p class="section-label">What I Create / 03</p>
-            <h2 class="section-title">
-                Creative <span>Services.</span>
-            </h2>
+            <h2 class="section-title">Creative <span>Services.</span></h2>
         </div>
-
-        <p class="section-description">
-            Turning creative visions into meaningful
-            visual experiences.
-        </p>
-
+        <p class="section-description">Turning creative visions into meaningful visual experiences.</p>
     </div>
-
 
     <div class="services-grid">
-
-        <div class="service-card reveal">
-            <i class="fa-solid fa-palette"></i>
-            <h3>Graphic Designing</h3>
-            <p>Visual communication and creative layouts.</p>
-        </div>
-
-        <div class="service-card reveal">
-            <i class="fa-solid fa-video"></i>
-            <h3>Video Editing</h3>
-            <p>Creative storytelling through motion.</p>
-        </div>
-
-        <div class="service-card reveal">
-            <i class="fa-solid fa-bezier-curve"></i>
-            <h3>Logo Designing</h3>
-            <p>Unique visual identities and branding.</p>
-        </div>
-
-        <div class="service-card reveal">
-            <i class="fa-solid fa-font"></i>
-            <h3>Typography</h3>
-            <p>Creative lettering and visual typography.</p>
-        </div>
-
-        <div class="service-card reveal">
-            <i class="fa-solid fa-feather-pointed"></i>
-            <h3>Calligraphy</h3>
-            <p>Artistic lettering and expressive writing.</p>
-        </div>
-
-        <div class="service-card reveal">
-            <i class="fa-solid fa-paint-roller"></i>
-            <h3>Wall Painting</h3>
-            <p>Bringing spaces to life through art.</p>
-        </div>
-
-        <div class="service-card reveal">
-            <i class="fa-solid fa-heart"></i>
-            <h3>Wedding Designing</h3>
-            <p>Creative wedding visuals and invitations.</p>
-        </div>
-
-        <div class="service-card reveal">
-            <i class="fa-solid fa-pencil"></i>
-            <h3>Pencil Art</h3>
-            <p>Traditional drawing and artistic expression.</p>
-        </div>
-
+        <div class="service-card reveal"><i class="fa-solid fa-palette"></i><h3>Graphic Designing</h3><p>Visual communication and creative layouts.</p></div>
+        <div class="service-card reveal"><i class="fa-solid fa-video"></i><h3>Video Editing</h3><p>Creative storytelling through motion.</p></div>
+        <div class="service-card reveal"><i class="fa-solid fa-bezier-curve"></i><h3>Logo Designing</h3><p>Unique visual identities and branding.</p></div>
+        <div class="service-card reveal"><i class="fa-solid fa-font"></i><h3>Typography</h3><p>Creative lettering and visual typography.</p></div>
+        <div class="service-card reveal"><i class="fa-solid fa-feather-pointed"></i><h3>Calligraphy</h3><p>Artistic lettering and expressive writing.</p></div>
+        <div class="service-card reveal"><i class="fa-solid fa-paint-roller"></i><h3>Wall Painting</h3><p>Bringing spaces to life through art.</p></div>
+        <div class="service-card reveal"><i class="fa-solid fa-heart"></i><h3>Wedding Designing</h3><p>Creative wedding visuals and invitations.</p></div>
+        <div class="service-card reveal"><i class="fa-solid fa-pencil"></i><h3>Pencil Art</h3><p>Traditional drawing and artistic expression.</p></div>
     </div>
-
 </section>
 
 
-<!-- ================= PROCESS ================= -->
-
+<!-- =================================
+     PROCESS
+================================= -->
 <section class="section">
-
     <div class="section-heading reveal">
-
         <div>
             <p class="section-label">How I Work / 04</p>
-            <h2 class="section-title">
-                From Idea To <span>Impact.</span>
-            </h2>
+            <h2 class="section-title">From Idea To <span>Impact.</span></h2>
         </div>
-
     </div>
-
-
     <div class="process-grid">
-
-        <div class="process-card reveal">
-            <span class="process-number">01</span>
-            <h3>Discover</h3>
-            <p>
-                Understanding the idea, vision and purpose
-                behind every creative project.
-            </p>
-        </div>
-
-        <div class="process-card reveal">
-            <span class="process-number">02</span>
-            <h3>Create</h3>
-            <p>
-                Exploring concepts, experimenting with
-                visuals and developing the design.
-            </p>
-        </div>
-
-        <div class="process-card reveal">
-            <span class="process-number">03</span>
-            <h3>Deliver</h3>
-            <p>
-                Refining every detail and transforming
-                the concept into a finished creation.
-            </p>
-        </div>
-
+        <div class="process-card reveal"><span class="process-number">01</span><h3>Discover</h3><p>Understanding the idea, vision and purpose behind every creative project.</p></div>
+        <div class="process-card reveal"><span class="process-number">02</span><h3>Create</h3><p>Exploring concepts, experimenting with visuals and developing the design.</p></div>
+        <div class="process-card reveal"><span class="process-number">03</span><h3>Deliver</h3><p>Refining every detail and transforming the concept into a finished creation.</p></div>
     </div>
-
 </section>
 
 
-<!-- ================= TOOLS ================= -->
-
+<!-- =================================
+     TOOLS
+================================= -->
 <section class="section" id="tools">
-
     <div class="section-heading reveal">
-
         <div>
             <p class="section-label">My Creative Arsenal / 05</p>
-            <h2 class="section-title">
-                Tools Of <span>Creation.</span>
-            </h2>
+            <h2 class="section-title">Tools Of <span>Creation.</span></h2>
         </div>
-
-        <p class="section-description">
-            The creative software I use to bring
-            ideas to life.
-        </p>
-
+        <p class="section-description">The creative software I use to bring ideas to life.</p>
     </div>
-
 
     <div class="tools-grid">
-
-        <a class="tool-card reveal"
-           href="pages/tools/tools.html#ps">
-            <img src="pages/tools/images/ps.png" alt="Photoshop">
-        </a>
-
-        <a class="tool-card reveal"
-           href="pages/tools/tools.html#ai">
-            <img src="pages/tools/images/ai.png" alt="Illustrator">
-        </a>
-
-        <a class="tool-card reveal"
-           href="pages/tools/tools.html#pr">
-            <img src="pages/tools/images/pr.png" alt="Premiere Pro">
-        </a>
-
-        <a class="tool-card reveal"
-           href="pages/tools/tools.html#pe">
-            <img src="pages/tools/images/ae.png" alt="After Effects">
-        </a>
-
-        <a class="tool-card reveal"
-           href="pages/tools/tools.html#fm">
-            <img src="pages/tools/images/fm.png" alt="Creative Tool">
-        </a>
-
-        <a class="tool-card reveal"
-           href="pages/tools/tools.html#cs">
-            <img src="pages/tools/images/cs.png" alt="Creative Tool">
-        </a>
-
+        <a class="tool-card reveal" href="pages/tools/tools.html#ps"><img src="pages/tools/images/ps.png" alt="Photoshop"></a>
+        <a class="tool-card reveal" href="pages/tools/tools.html#ai"><img src="pages/tools/images/ai.png" alt="Illustrator"></a>
+        <a class="tool-card reveal" href="pages/tools/tools.html#pr"><img src="pages/tools/images/pr.png" alt="Premiere Pro"></a>
+        <a class="tool-card reveal" href="pages/tools/tools.html#pe"><img src="pages/tools/images/ae.png" alt="After Effects"></a>
+        <a class="tool-card reveal" href="pages/tools/tools.html#fm"><img src="pages/tools/images/fm.png" alt="Creative Tool"></a>
+        <a class="tool-card reveal" href="pages/tools/tools.html#cs"><img src="pages/tools/images/cs.png" alt="Creative Tool"></a>
     </div>
-
 </section>
 
 
-<!-- ================= CONTACT ================= -->
-
+<!-- =================================
+     CONTACT
+================================= -->
 <section class="contact-section" id="contact">
-
     <p class="section-label">Have A Creative Idea?</p>
-
-    <h2>
-        Let's Create<br>
-        Something <span>Unique.</span>
-    </h2>
-
-    <p>
-        Every great creation begins with an idea.
-        Let's turn yours into something memorable.
-    </p>
-
-    <a href="pages/contact/contact.html" class="btn-primary">
-        Get In Touch
-        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-    </a>
-
+    <h2>Let's Create<br>Something <span>Unique.</span></h2>
+    <p>Every great creation begins with an idea. Let's turn yours into something memorable.</p>
+    <a href="pages/contact/contact.html" class="btn-primary">Get In Touch <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
     <div class="contact-socials">
-
-        <a href="https://www.instagram.com/amir_kunjava/"
-           target="_blank"
-           rel="noopener"
-           aria-label="Instagram">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="pages/contact/contact.html"
-           aria-label="Contact">
-            <i class="fa-solid fa-envelope"></i>
-        </a>
-
+        <a href="https://www.instagram.com/amir_kunjava/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="pages/contact/contact.html" aria-label="Contact"><i class="fa-solid fa-envelope"></i></a>
     </div>
-
 </section>
 
 
-<!-- ================= FOOTER ================= -->
-
+<!-- =================================
+     FOOTER
+================================= -->
 <footer>
-
     <p>© 2026 <span>Amir Kunjava.</span> All Rights Reserved.</p>
-
     <p>Designed with Creativity <span>✦</span></p>
-
 </footer>
 
 
-<!-- ================= JAVASCRIPT ================= -->
-
+<!-- =================================
+     JAVASCRIPT
+================================= -->
 <script>
-
-/* NAVBAR */
-
+/* NAVBAR SCROLL */
 const navbar = document.getElementById("navbar");
-
 window.addEventListener("scroll", () => {
-
     navbar.classList.toggle("scrolled", window.scrollY > 50);
-
 });
-
 
 /* MOBILE MENU */
-
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
+const menuOverlay = document.getElementById("menuOverlay");
 const menuIcon = menuBtn.querySelector("i");
 
-menuBtn.addEventListener("click", () => {
+function openMenu() {
+    navLinks.classList.add("active");
+    menuOverlay.classList.add("active");
+    document.body.classList.add("menu-open"); 
+    menuBtn.setAttribute("aria-expanded", "true");
+    menuOverlay.setAttribute("aria-hidden", "false");
+    menuIcon.className = "fa-solid fa-xmark";
+}
 
-    navLinks.classList.toggle("active");
+function closeMenu() {
+    navLinks.classList.remove("active");
+    menuOverlay.classList.remove("active");
+    document.body.classList.remove("menu-open"); 
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuOverlay.setAttribute("aria-hidden", "true");
+    menuIcon.className = "fa-solid fa-bars";
+}
 
-    const isOpen = navLinks.classList.contains("active");
+function toggleMenu() {
+    if (navLinks.classList.contains("active")) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+}
 
-    menuIcon.className = isOpen
-        ? "fa-solid fa-xmark"
-        : "fa-solid fa-bars";
+/* MENU BUTTON CLICK */
+menuBtn.addEventListener("click", toggleMenu);
 
-    menuBtn.setAttribute("aria-expanded", isOpen);
+/* CLICK OUTSIDE (BLUR AREA) TO CLOSE */
+menuOverlay.addEventListener("click", closeMenu);
 
-});
-
-
-/* CLOSE MENU */
-
+/* CLOSE AFTER CLICKING A MENU LINK */
 navLinks.querySelectorAll("a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navLinks.classList.remove("active");
-
-        menuIcon.className = "fa-solid fa-bars";
-
-        menuBtn.setAttribute("aria-expanded", "false");
-
-    });
-
+    link.addEventListener("click", closeMenu);
 });
 
+/* ESCAPE KEY */
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeMenu();
+});
+
+/* CLOSE MENU IF WINDOW BECOMES DESKTOP */
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 768) closeMenu();
+});
 
 /* REVEAL ANIMATION */
-
 const revealObserver = new IntersectionObserver((entries) => {
-
     entries.forEach(entry => {
-
         if (entry.isIntersecting) {
-
             entry.target.classList.add("show");
-
             revealObserver.unobserve(entry.target);
-
         }
-
     });
-
-}, {
-    threshold: 0.12
-});
+}, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(element => {
-
     revealObserver.observe(element);
-
 });
-
 
 /* IMAGE PROTECTION */
+document.addEventListener("contextmenu", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
+document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
 
-document.addEventListener("contextmenu", (e) => {
-
-    if (e.target.tagName === "IMG") {
-        e.preventDefault();
-    }
-
-});
-
-document.addEventListener("dragstart", (e) => {
-
-    if (e.target.tagName === "IMG") {
-        e.preventDefault();
-    }
-
-});
-
-
-/* ================= PARTICLE NETWORK ================= */
-
+/* PARTICLE NETWORK BACKGROUND */
 const particleCanvas = document.getElementById("particle-bg");
 const particleCtx = particleCanvas.getContext("2d");
+let particleWidth, particleHeight, particleArray = [];
 
-let particleWidth;
-let particleHeight;
-let particleArray = [];
-
-const particleSettings = {
-
-    count: 95,
-
-    speed: 0.35,
-
-    distance: 140,
-
-    mouseRadius: 170,
-
-    color: "200, 241, 105"
-
-};
-
-const particleMouse = {
-
-    x: null,
-
-    y: null
-
-};
-
-
-/* CREATE PARTICLES */
+const particleSettings = { count: 75, speed: 0.16, distance: 125, mouseRadius: 150, color: "200, 241, 105" };
+const particleMouse = { x: null, y: null };
 
 function initParticles() {
-
     particleWidth = window.innerWidth;
     particleHeight = window.innerHeight;
-
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
+    
     particleCanvas.width = particleWidth * dpr;
     particleCanvas.height = particleHeight * dpr;
-
     particleCanvas.style.width = particleWidth + "px";
     particleCanvas.style.height = particleHeight + "px";
-
     particleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     particleArray = [];
-
-    const count = Math.min(
-        particleSettings.count,
-        Math.floor(particleWidth * particleHeight / 11000)
-    );
-
+    const count = Math.min(particleSettings.count, Math.floor(particleWidth * particleHeight / 11000));
+    
     for (let i = 0; i < count; i++) {
-
         particleArray.push({
-
             x: Math.random() * particleWidth,
-
             y: Math.random() * particleHeight,
-
             vx: (Math.random() - 0.5) * particleSettings.speed,
-
             vy: (Math.random() - 0.5) * particleSettings.speed,
-
             radius: Math.random() * 1.4 + 1
-
         });
-
     }
-
 }
 
-
-/* DRAW PARTICLES */
-
 function drawParticles() {
-
-    particleCtx.clearRect(
-        0,
-        0,
-        particleWidth,
-        particleHeight
-    );
-
-
-    /* PARTICLE MOVEMENT */
-
+    particleCtx.clearRect(0, 0, particleWidth, particleHeight);
+    
     particleArray.forEach(p => {
-
         p.x += p.vx;
         p.y += p.vy;
 
-
-        // Screen boundaries
-
-        if (p.x < 0 || p.x > particleWidth) {
-            p.vx *= -1;
-        }
-
-        if (p.y < 0 || p.y > particleHeight) {
-            p.vy *= -1;
-        }
-
-
-        // Mouse and touch interaction
+        if (p.x < 0 || p.x > particleWidth) p.vx *= -1;
+        if (p.y < 0 || p.y > particleHeight) p.vy *= -1;
 
         if (particleMouse.x !== null) {
-
             const dx = p.x - particleMouse.x;
-
             const dy = p.y - particleMouse.y;
-
             const distance = Math.hypot(dx, dy);
-
-            if (
-                distance < particleSettings.mouseRadius &&
-                distance > 0
-            ) {
-
-                const force =
-                    (particleSettings.mouseRadius - distance) /
-                    particleSettings.mouseRadius;
-
-                p.x += (dx / distance) * force * 1.2;
-
-                p.y += (dy / distance) * force * 1.2;
-
+            
+            if (distance < particleSettings.mouseRadius && distance > 0) {
+                const force = (particleSettings.mouseRadius - distance) / particleSettings.mouseRadius;
+                p.x += (dx / distance) * force * 0.45;
+                p.y += (dy / distance) * force * 0.45;
             }
-
         }
-
-
-        // Draw dots
-
+        
         particleCtx.beginPath();
-
-        particleCtx.arc(
-            p.x,
-            p.y,
-            p.radius,
-            0,
-            Math.PI * 2
-        );
-
-        particleCtx.fillStyle =
-            `rgba(${particleSettings.color}, 0.8)`;
-
+        particleCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        particleCtx.fillStyle = `rgba(${particleSettings.color}, 0.65)`;
         particleCtx.fill();
-
     });
 
-
-    /* CONNECT PARTICLES */
-
     for (let i = 0; i < particleArray.length; i++) {
-
         for (let j = i + 1; j < particleArray.length; j++) {
-
-            const a = particleArray[i];
-
-            const b = particleArray[j];
-
-            const distance = Math.hypot(
-                a.x - b.x,
-                a.y - b.y
-            );
-
-
+            const a = particleArray[i], b = particleArray[j];
+            const distance = Math.hypot(a.x - b.x, a.y - b.y);
+            
             if (distance < particleSettings.distance) {
-
-                const opacity =
-                    (1 - distance / particleSettings.distance) * 0.4;
-
+                const opacity = (1 - distance / particleSettings.distance) * 0.25;
                 particleCtx.beginPath();
-
                 particleCtx.moveTo(a.x, a.y);
-
                 particleCtx.lineTo(b.x, b.y);
-
-                particleCtx.strokeStyle =
-                    `rgba(${particleSettings.color}, ${opacity})`;
-
-                particleCtx.lineWidth = 0.8;
-
+                particleCtx.strokeStyle = `rgba(${particleSettings.color}, ${opacity})`;
+                particleCtx.lineWidth = 0.7;
                 particleCtx.stroke();
-
             }
-
         }
-
     }
-
-
     requestAnimationFrame(drawParticles);
-
 }
 
-
-/* MOUSE INTERACTION */
-
-window.addEventListener("mousemove", e => {
-
-    particleMouse.x = e.clientX;
-
-    particleMouse.y = e.clientY;
-
-});
-
-
-window.addEventListener("mouseout", e => {
-
-    if (!e.relatedTarget) {
-
-        particleMouse.x = null;
-
-        particleMouse.y = null;
-
-    }
-
-});
-
-
-/* TOUCH INTERACTION */
-
-window.addEventListener("touchmove", e => {
-
-    if (e.touches.length > 0) {
-
-        particleMouse.x = e.touches[0].clientX;
-
-        particleMouse.y = e.touches[0].clientY;
-
-    }
-
-}, { passive: true });
-
-
-window.addEventListener("touchend", () => {
-
-    particleMouse.x = null;
-
-    particleMouse.y = null;
-
-});
-
-
-window.addEventListener("touchcancel", () => {
-
-    particleMouse.x = null;
-
-    particleMouse.y = null;
-
-});
-
-
-/* RESIZE */
-
+window.addEventListener("mousemove", e => { particleMouse.x = e.clientX; particleMouse.y = e.clientY; });
+window.addEventListener("mouseout", e => { if (!e.relatedTarget) { particleMouse.x = null; particleMouse.y = null; } });
+window.addEventListener("touchmove", e => { if (e.touches.length > 0) { particleMouse.x = e.touches[0].clientX; particleMouse.y = e.touches[0].clientY; } }, { passive: true });
+window.addEventListener("touchend", () => { particleMouse.x = null; particleMouse.y = null; });
+window.addEventListener("touchcancel", () => { particleMouse.x = null; particleMouse.y = null; });
 window.addEventListener("resize", initParticles);
 
-
-/* START PARTICLE ANIMATION */
-
 initParticles();
-
 drawParticles();
 
 </script>
-
 </body>
 </html>
